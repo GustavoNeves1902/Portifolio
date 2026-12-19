@@ -1,0 +1,75 @@
+/* Portfólio — Gustavo Neves */
+html{scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#0D0E10}
+img{max-width:100%}
+a{color:#F4F1EA}a:hover{color:#F5B700}
+@keyframes rise{from{opacity:0;transform:translateY(36px)}}
+@keyframes float{50%{translate:0 -16px}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes pulse{to{box-shadow:0 0 0 10px rgba(245,183,0,0)}}
+@keyframes grow{from{transform:scaleY(0)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes dash{to{stroke-dashoffset:-20}}
+@keyframes scan{25%{translate:30px 0}50%{translate:60px 30px}75%{translate:0 60px}}
+@keyframes glow{50%{opacity:.55}}
+@keyframes pan{from{object-position:0% 50%}to{object-position:100% 50%}}
+.ct{transition:background .35s,color .35s,translate .35s}.ct:hover{background:#F5B700!important;color:#0D0E10;translate:0 -6px}.ct:hover .hd{color:#0D0E10!important}.ar{transition:rotate .35s}.ct:hover .ar{rotate:45deg;border-color:#0D0E10!important}
+.zoom{overflow:hidden}.zoom img{transition:scale .7s cubic-bezier(.2,.7,.2,1)}.zoom:hover img{scale:1.06}
+@media (max-width: 640px){header nav{display:none!important}header,section,footer{padding-left:20px!important;padding-right:20px!important}section{padding-top:88px!important}.pol{height:440px!important}.pol>svg{width:92px!important;height:92px!important;left:-6px!important;bottom:-14px!important}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Camada dinâmica ===== */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;background:#F5B700;transform-origin:left;transform:scaleX(var(--p,0));z-index:100;pointer-events:none}
+
+/* cabeçalho fixo que vira "pílula" com blur ao rolar */
+.site-header{position:sticky;top:0;z-index:50;transition:padding .4s,background .4s,backdrop-filter .4s,box-shadow .4s;border-radius:0 0 24px 24px}
+.site-header.scrolled{padding-top:14px!important;padding-bottom:14px!important;background:rgba(13,14,16,.65);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 1px 0 #2A2C31}
+
+/* cursor que segue o mouse */
+.cursor{position:fixed;left:0;top:0;width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid #F5B700;border-radius:50%;pointer-events:none;z-index:200;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s;display:flex;align-items:center;justify-content:center;font:500 11px 'JetBrains Mono',monospace;color:#0D0E10;letter-spacing:.05em}
+.cursor.on{opacity:1}
+.cursor.link{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(245,183,0,.15)}
+.cursor.drag{width:84px;height:84px;margin:-42px 0 0 -42px;background:#F5B700}
+@media (pointer:coarse){.cursor{display:none}}
+
+/* título com letras individuais */
+#hero-title .ch{display:inline-block;animation:drop .9s cubic-bezier(.2,.9,.25,1.2) both;transition:translate .3s cubic-bezier(.2,.9,.25,1.4),color .3s}
+#hero-title .ch:hover{translate:0 -.12em;color:#F5B700}
+#hero-title span .ch:hover{color:#F4F1EA}
+@keyframes drop{from{opacity:0;transform:translateY(.6em) rotate(8deg)}}
+
+/* cursor de digitação */
+[data-type]::after{content:"";display:inline-block;width:.55em;height:1.1em;margin-left:3px;vertical-align:-.2em;background:#F5B700;animation:blink 1s steps(1) infinite}
+
+/* polaroids arrastáveis */
+.drag{cursor:grab;user-select:none;will-change:transform}
+.drag.grabbing{cursor:grabbing;z-index:5;animation-play-state:paused!important}
+@media (pointer:fine){.drag{touch-action:none}}
+
+/* revelação ao rolar */
+.motion [data-reveal]{opacity:0;transform:translateY(70px) scale(.97);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.motion [data-reveal].in{opacity:1;transform:none}
+.motion .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.motion .split .w>span{display:inline-block;transform:translateY(110%) rotate(6deg);transition:transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*45ms)}
+.motion .split.in .w>span{transform:none}
+
+/* números grandes: contorno que se preenche conforme a rolagem */
+.big-num{display:inline-block;background:linear-gradient(90deg,#F5B700,#F5B700) no-repeat;background-size:var(--fill,0%) 100%;-webkit-background-clip:text;background-clip:text;will-change:transform}
+
+/* brilho que segue o mouse dentro dos cartões */
+.glow{position:relative;isolation:isolate}
+.glow::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(480px circle at var(--mx,50%) var(--my,50%),rgba(245,183,0,.14),transparent 60%)}
+.glow:hover::before{opacity:1}
+.tilt{transform-style:preserve-3d;will-change:transform}
+.magnet{will-change:transform;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+
+#timeline-line{transform:scaleY(var(--t,0))}
+
+@media (prefers-reduced-motion: reduce){
+  #hero-title .ch{animation:none}
+  [data-type]::after{display:none}
+  #timeline-line{transform:none}
+}

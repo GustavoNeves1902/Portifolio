@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gustavo Neves — Portfólio</title>
+<meta name="description" content="Gustavo Neves, recém-formado em Ciência da Computação pela Unioeste em Foz do Iguaçu. História, experiências, projetos e contato.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="progress" aria-hidden="true"></div>
+<div class="cursor" aria-hidden="true"></div>
+<div id="app" style="position: relative; z-index: 1; color: #F4F1EA; font-family: Inter, sans-serif; overflow-x: clip">
+
+<header class="site-header" style="max-width: 1280px; margin: 0 auto; padding: 28px 40px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+<a href="#topo" style="font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 500; text-decoration: none">gn<span style="color: #F5B700">.</span></a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px">
+<a href="#historia" style="text-decoration: none; padding: 12px 0">História</a>
+<a href="#experiencias" style="text-decoration: none; padding: 12px 0">Experiências</a>
+<a href="#projetos" style="text-decoration: none; padding: 12px 0">Projetos</a>
+<a href="#contato" style="text-decoration: none; padding: 12px 0">Contato</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 10px; border: 1px solid #2A2C31; border-radius: 999px; padding: 10px 18px; font-size: 14px; color: #CFCBC2">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #F5B700; box-shadow: 0 0 0 0 rgba(245,183,0,.6); animation: pulse 1.8s ease-out infinite"></span>Aberto a oportunidades</div>
+</header>
+
+<section id="topo" style="max-width: 1280px; margin: 0 auto; padding: 56px 40px 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 480px), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #F5B700; animation: rise .8s both" data-type>// recém-formado em Ciência da Computação</p>
+<h1 id="hero-title" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(64px, 9vw, 148px); line-height: .9; letter-spacing: -.04em; animation: rise .9s .1s both">Gustavo<br><span style="color: #F5B700">Neves</span></h1>
+<p style="margin: 0; max-width: 520px; font-size: 20px; line-height: 1.55; color: #CFCBC2; animation: rise .9s .25s both">Tenho 25 anos, nasci em Diamantina-MG e acabei de me formar em Ciência da Computação na Unioeste, em Foz do Iguaçu. Aqui está o que eu fiz até agora.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; animation: rise .9s .4s both">
+<a href="#historia" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #F5B700; color: #0D0E10; font-weight: 600; text-decoration: none">Conheça minha história
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"></path></svg></a>
+<a href="#projetos" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 26px; border-radius: 999px; border: 1px solid #3A3D43; font-weight: 500; text-decoration: none">Ver projetos</a>
+</div>
+</div>
+<div class="pol" style="position: relative; height: 580px; width: 100%; max-width: 560px; justify-self: center">
+<figure class="zoom drag" data-depth="40" style="position: absolute; left: 0; top: 70px; width: 58%; margin: 0; padding: 12px 12px 44px; background: #F4F1EA; rotate: -7deg; box-shadow: 0 30px 60px rgba(0,0,0,.45); animation: float 7s ease-in-out infinite">
+<img draggable="false" src="assets/img/diamantina.jpg" alt="Rua de pedra em Diamantina-MG" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<figcaption style="position: absolute; left: 14px; bottom: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2B2B2B">Diamantina, MG</figcaption></figure>
+<figure class="zoom drag" data-depth="70" style="position: absolute; right: 0; top: 0; width: 40%; margin: 0; padding: 10px 10px 40px; background: #F4F1EA; rotate: 6deg; box-shadow: 0 30px 60px rgba(0,0,0,.45); animation: float 6s 1s ease-in-out infinite">
+<img draggable="false" src="assets/img/bebe-2001.jpg" alt="Gustavo bebê" style="display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover">
+<figcaption style="position: absolute; left: 12px; bottom: 11px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2B2B2B">2001</figcaption></figure>
+<figure class="zoom drag" data-depth="25" style="position: absolute; right: 6%; bottom: 0; width: 64%; margin: 0; padding: 12px 12px 44px; background: #F4F1EA; rotate: 2deg; box-shadow: 0 30px 60px rgba(0,0,0,.5); animation: float 8s .5s ease-in-out infinite">
+<img draggable="false" src="assets/img/familia.jpg" alt="Gustavo com os pais e a irmã num campo de girassóis" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover">
+<figcaption style="position: absolute; left: 14px; bottom: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #2B2B2B">família ♥</figcaption></figure>
+<svg data-depth="90" viewBox="0 0 200 200" width="132" height="132" aria-hidden="true" style="position: absolute; left: -8px; bottom: 10px; animation: spin 18s linear infinite">
+<defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"></path></defs>
+<circle cx="100" cy="100" r="98" fill="#F5B700"></circle>
+<text font-family="JetBrains Mono, monospace" font-size="17" font-weight="500" fill="#0D0E10" letter-spacing="3"><textPath href="#circ">ROLE · MINHA HISTÓRIA · ROLE · MINHA HISTÓRIA ·</textPath></text>
+<path d="M100 78v44M82 106l18 18 18-18" stroke="#0D0E10" stroke-width="6" fill="none"></path></svg>
+</div>
+</section>
+
+<div class="marquee-band" style="background: #F5B700; color: #0D0E10; padding: 22px 0; rotate: -1.5deg; margin: 0 -40px">
+<div style="display: flex; width: max-content; gap: 40px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 34px; white-space: nowrap" id="marquee">
+<span>Diamantina ✦ Foz do Iguaçu ✦ Medicina ✦ Ciência da Computação ✦ Unioeste ✦ PTI ✦</span>
+<span aria-hidden="true">Diamantina ✦ Foz do Iguaçu ✦ Medicina ✦ Ciência da Computação ✦ Unioeste ✦ PTI ✦</span>
+</div></div>
+
+<section id="historia" style="max-width: 1280px; margin: 0 auto; padding: 140px 40px 40px; position: relative">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #F5B700">01 — Minha história</p>
+<h2 class="split" style="margin: 0 0 100px; max-width: 900px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -.03em">De uma cidade pequena em Minas até a computação na fronteira.</h2>
+
+<div style="display: flex; flex-direction: column; gap: 140px; border-left: 2px solid #2A2C31; padding-left: clamp(20px, 4vw, 56px); position: relative">
+<div aria-hidden="true" style="position: absolute; left: -2px; top: 0; width: 2px; height: 100%; background: #F5B700; transform-origin: top" id="timeline-line"></div>
+
+<article data-reveal style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: center">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span class="big-num" aria-hidden="true" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(88px, 11vw, 168px); line-height: .85; color: transparent; -webkit-text-stroke: 2px #F5B700">2001</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -.02em">Diamantina, Minas Gerais</h3>
+<p style="margin: 0; max-width: 460px; font-size: 19px; line-height: 1.6; color: #CFCBC2">Nasci em 2001 em Diamantina-MG, uma cidade pequena no interior de Minas Gerais. Foi lá que tudo começou.</p>
+</div>
+<div style="position: relative; height: 520px">
+<div class="zoom" style="position: absolute; inset: 0 0 80px 18%; border-radius: 24px"><img draggable="false" src="assets/img/diamantina.jpg" alt="Ladeira de pedra e igrejas de Diamantina ao entardecer" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+<div class="zoom" style="position: absolute; left: 0; bottom: 0; width: 38%; aspect-ratio: 3 / 4; border-radius: 20px; border: 6px solid #0D0E10; animation: float 7s ease-in-out infinite"><img draggable="false" src="assets/img/bebe-2001.jpg" alt="Gustavo ainda bebê sentado numa cadeirinha" style="width: 100%; height: 100%; object-fit: cover; display: block"></div>
+</div>
+</article>
+
+<article data-reveal style="display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: end; justify-content: space-between">
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 64px); line-height: 1; letter-spacing: -.03em">Essa é a minha <span style="color: #F5B700">família.</span></h3>
+<p style="margin: 0; max-width: 380px; font-size: 19px; line-height: 1.6; color: #CFCBC2">Meus pais, minha irmã e eu, a caminho de Foz do Iguaçu.</p>
+</div>
+<div class="zoom" style="border-radius: 28px; position: relative"><img draggable="false" src="assets/img/familia.jpg" alt="Gustavo, seus pais e sua irmã sorrindo num campo de girassóis" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block"></div>
+</article>
+
+<article data-reveal style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: center">
+<div class="zoom" style="border-radius: 28px; max-width: 520px; rotate: -2deg"><img draggable="false" src="assets/img/medicina.jpg" alt="Gustavo de jaleco branco do curso de Medicina" style="width: 100%; aspect-ratio: 1 / 1; object-fit: cover; display: block"></div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span class="big-num" aria-hidden="true" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(88px, 11vw, 168px); line-height: .85; color: transparent; -webkit-text-stroke: 2px #F5B700">2020</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -.02em">Foz do Iguaçu e a Medicina</h3>
+<p style="margin: 0; max-width: 460px; font-size: 19px; line-height: 1.6; color: #CFCBC2">Em 2020 me mudei para Foz do Iguaçu e estudei Medicina por quase um ano e meio.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<span style="padding: 10px 16px; border-radius: 999px; background: #1A1C20; font-family: 'JetBrains Mono', monospace; font-size: 14px">~1,5 ano de jaleco</span>
+<span style="padding: 10px 16px; border-radius: 999px; background: #1A1C20; font-family: 'JetBrains Mono', monospace; font-size: 14px">MG → PR</span>
+</div>
+</div>
+</article>
+
+<article data-reveal style="display: flex; flex-direction: column; gap: 40px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 56px; align-items: end">
+<div style="display: flex; flex-direction: column; gap: 20px">
+<span class="big-num" aria-hidden="true" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(88px, 11vw, 168px); line-height: .85; color: transparent; -webkit-text-stroke: 2px #F5B700">2023</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 36px; letter-spacing: -.02em">A virada: Ciência da Computação</h3>
+</div>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #CFCBC2">Troquei de curso e fui para Ciência da Computação na Unioeste, campus Foz do Iguaçu. O diploma é da Unioeste, mas o dia a dia de estudo foi dentro do PTI, o Parque Tecnológico Itaipu.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px">
+<figure class="zoom" style="margin: 0; border-radius: 24px; position: relative"><img draggable="false" src="assets/img/unioeste.jpg" alt="Portão de entrada da Unioeste, campus Foz do Iguaçu" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<figcaption style="position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: #0D0E10; font-family: 'JetBrains Mono', monospace; font-size: 13px">Unioeste · Foz do Iguaçu</figcaption></figure>
+<figure class="zoom" style="margin: 0; border-radius: 24px; position: relative"><img draggable="false" src="assets/img/pti.png" alt="Vista aérea do Parque Tecnológico Itaipu com a usina ao fundo" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block">
+<figcaption style="position: absolute; left: 16px; bottom: 16px; padding: 8px 14px; border-radius: 999px; background: #0D0E10; font-family: 'JetBrains Mono', monospace; font-size: 13px">PTI · Parque Tecnológico Itaipu</figcaption></figure>
+</div>
+<div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap">
+<span style="padding: 14px 22px; border-radius: 999px; background: #F5B700; color: #0D0E10; font-weight: 600; font-size: 16px">Formado em 2026 ✦ Bacharel em Ciência da Computação</span>
+</div>
+</article>
+</div>
+</section>
+
+<section id="experiencias" style="max-width: 1280px; margin: 0 auto; padding: 140px 40px 0">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #F5B700">02 — Experiências</p>
+<h2 class="split" style="margin: 0 0 56px; max-width: 860px; font-family: 'Space Grotesk', sans-serif; font-size: clamp(40px, 5vw, 72px); line-height: 1; letter-spacing: -.03em">Ensinar também foi parte da jornada.</h2>
+<article data-reveal style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center; padding: clamp(32px, 4vw, 56px); border-radius: 32px; background: #16181C; border: 1px solid #2A2C31">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="big-num" aria-hidden="true" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(80px, 9vw, 136px); line-height: .85; color: transparent; -webkit-text-stroke: 2px #F5B700">2º ano</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A7A39A">Instrutor · Extensão</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.02em">Universidade da Terceira Idade <span style="color: #F5B700">(UNATI)</span></h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #CFCBC2">No segundo ano da graduação fui instrutor na UNATI, onde ministrei, junto com outros amigos, aulas de informática para idosos com mais de 60 anos.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px">
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">Aulas de informática</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">Alunos 60+</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">Em equipe</li>
+</ul>
+<a href="https://www.instagram.com/unatifoz/" target="_blank" rel="noopener" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid #3A3D43; font-weight: 500; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"></circle></svg>@unatifoz no Instagram</a>
+</div>
+<div style="position: relative">
+<div style="width: 100%; aspect-ratio: 4 / 3; border-radius: 24px; background: #FFFFFF; display: flex; align-items: center; justify-content: center; rotate: 2deg; box-shadow: 0 30px 60px rgba(0,0,0,.4); animation: float 7s ease-in-out infinite"><img draggable="false" src="assets/img/unati.jpg" alt="Logo da UNATI, Universidade da Terceira Idade" style="width: 62%; height: 86%; object-fit: contain; display: block"></div>
+<div style="position: absolute; left: -18px; bottom: -22px; display: flex; align-items: baseline; gap: 6px; padding: 18px 24px; border-radius: 20px; background: #F5B700; color: #0D0E10; rotate: -4deg; box-shadow: 0 20px 40px rgba(0,0,0,.4); animation: float 5s 1s ease-in-out infinite">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 44px; line-height: 1" data-count="60" data-suffix="+">60+</span>
+<span style="font-size: 15px; font-weight: 600">anos de idade</span></div>
+</div>
+</article>
+<article data-reveal style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center; padding: clamp(32px, 4vw, 56px); border-radius: 32px; background: #16181C; border: 1px solid #2A2C31">
+<div style="position: relative; border-radius: 20px; background: #0D0E10; border: 1px solid #2A2C31; box-shadow: 0 30px 60px rgba(0,0,0,.45); overflow: hidden; rotate: -1.5deg; animation: float 7s ease-in-out infinite">
+<div style="display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #2A2C31">
+<span style="width: 11px; height: 11px; border-radius: 50%; background: #FF5F57"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 11px; height: 11px; border-radius: 50%; background: #28C840"></span>
+<span style="margin-left: 12px; font-family: 'JetBrains Mono', monospace; font-size: 13px; color: #A7A39A">computacao1 — aula</span></div>
+<pre style="margin: 0; padding: 24px 26px 8px; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.7; color: #F4F1EA; white-space: pre-wrap"><span style="color: #A7A39A">// aula.c</span>
+<span style="color: #FF8A65">#include</span> <span style="color: #9CCC65">&lt;stdio.h&gt;</span>
+<span style="color: #64B5F6">int</span> main() {
+    printf(<span style="color: #9CCC65">"Olá, Mecânica!\n"</span>);
+    <span style="color: #FF8A65">return</span> 0;
+}</pre>
+<pre style="margin: 0; padding: 8px 26px 26px; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.7; color: #F4F1EA; white-space: pre-wrap; border-top: 1px dashed #2A2C31"><span style="color: #A7A39A"># aula.py</span>
+print(<span style="color: #9CCC65">"Olá, Mecânica!"</span>)<span aria-hidden="true" style="display: inline-block; width: 9px; height: 18px; margin-left: 4px; vertical-align: -3px; background: #F5B700; animation: blink 1s steps(1) infinite"></span></pre>
+</div>
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="big-num" aria-hidden="true" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(80px, 9vw, 136px); line-height: .85; color: transparent; -webkit-text-stroke: 2px #F5B700">3º ano</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A7A39A">Monitor · Ensino</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.02em">Monitor de <span style="color: #F5B700">Computação 1</span></h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #CFCBC2">No terceiro ano fui monitor de Computação 1 para os alunos de Engenharia Mecânica, ministrando C e Python.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px">
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">C</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">Python</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">Engenharia Mecânica</li>
+</ul>
+</div>
+</article>
+</section>
+
+<section id="projetos" style="max-width: 1280px; margin: 0 auto; padding: 140px 40px 100px">
+
+<article data-reveal style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); border-radius: 32px; overflow: hidden; background: #16181C; border: 1px solid #2A2C31">
+<div style="position: relative; min-height: 520px; overflow: hidden">
+<img draggable="false" src="assets/img/pti.png" alt="Vista aérea do Itaipu Parquetec, o lugar mapeado no projeto" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; animation: pan 18s ease-in-out infinite alternate">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(13,14,16,0) 50%, rgba(13,14,16,.75) 100%)"></div>
+<svg viewBox="0 0 200 200" width="150" height="150" aria-hidden="true" style="position: absolute; left: 50%; top: 50%; margin: -75px 0 0 -75px">
+<circle cx="100" cy="100" r="92" fill="rgba(13,14,16,.55)" stroke="#F5B700" stroke-width="2" stroke-dasharray="6 8" style="transform-origin: 100px 100px; animation: spin 14s linear infinite"></circle>
+<ellipse cx="100" cy="100" rx="70" ry="24" fill="none" stroke="#F4F1EA" stroke-width="3"></ellipse>
+<path d="M162 92l8 8-10 6" fill="none" stroke="#F4F1EA" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path>
+<text x="100" y="112" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="40" fill="#F5B700">360°</text>
+</svg>
+<span style="position: absolute; left: 24px; bottom: 24px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #0D0E10; font-family: 'JetBrains Mono', monospace; font-size: 13px">
+<span style="width: 8px; height: 8px; border-radius: 50%; background: #5BD68A; box-shadow: 0 0 0 0 rgba(91,214,138,.6); animation: pulse 1.8s ease-out infinite"></span>no ar · ar-360-pti.vercel.app</span>
+</div>
+<div style="padding: clamp(32px, 4vw, 56px); display: flex; flex-direction: column; gap: 24px; justify-content: center">
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A7A39A">Projeto em destaque · 3º ano</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(36px, 4vw, 52px); line-height: 1.02; letter-spacing: -.03em">Mapa 360° do <span style="color: #F5B700">Itaipu Parquetec</span></h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #CFCBC2">Um dos projetos mais legais que eu criei, no terceiro ano da graduação: um mapa em 360 graus do Itaipu Parquetec, para percorrer o parque pela tela, de qualquer lugar.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px">
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">360°</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">Web</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">Itaipu Parquetec</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">Vercel</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px">
+<a href="https://ar-360-pti.vercel.app/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 999px; background: #F5B700; color: #0D0E10; font-weight: 600; text-decoration: none">Explorar o mapa
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+</div>
+</div>
+</article>
+
+
+<article data-reveal style="margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 56px; align-items: center; padding: clamp(32px, 4vw, 56px); border-radius: 32px; background: #16181C; border: 1px solid #2A2C31">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<span class="big-num" aria-hidden="true" style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(80px, 9vw, 136px); line-height: .85; color: transparent; -webkit-text-stroke: 2px #F5B700">3º ano</span>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A7A39A">Pesquisa · Machine Learning</span>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -.02em">Laboratório de Entomologia Computacional <span style="color: #F5B700">(COEN)</span></h3>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; color: #CFCBC2">No terceiro ano passei a fazer parte do COEN, onde participei ativamente de um projeto na área de machine learning, com redes neurais convolucionais na tarefa de classificação.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 10px">
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">Machine Learning</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">CNNs</li>
+<li style="padding: 8px 14px; border-radius: 999px; background: #22252A; font-family: 'JetBrains Mono', monospace; font-size: 13px">Classificação</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="https://coen.unioeste.br/pt" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; background: #F5B700; color: #0D0E10; font-weight: 600; text-decoration: none">Site do COEN
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></a>
+<a href="https://www.instagram.com/coen.lab/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 22px; border-radius: 999px; border: 1px solid #3A3D43; font-weight: 500; text-decoration: none">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"></circle></svg>@coen.lab</a>
+</div>
+</div>
+<div style="border-radius: 24px; background: #0D0E10; border: 1px solid #2A2C31; padding: 24px">
+<svg viewBox="0 0 520 330" width="100%" role="img" aria-label="Ilustração de uma rede neural convolucional: imagem de entrada, camadas de convolução e pooling, camada densa e saída com a classe prevista">
+<g stroke="#3A3D43" stroke-width="1.5" fill="none" stroke-dasharray="4 6" style="animation: dash 1.6s linear infinite">
+<path d="M112 165L160 165M238 165L272 165M334 165L370 110M334 165L370 140M334 165L370 170M334 165L370 200M334 165L370 230"></path>
+<path d="M386 110L452 140M386 140L452 140M386 170L452 140M386 200L452 140M386 230L452 140M386 110L452 200M386 170L452 200M386 230L452 200"></path>
+</g>
+<g>
+<rect x="20" y="120" width="90" height="90" rx="6" fill="#1E2126"></rect>
+<rect x="35" y="135" width="15" height="15" fill="#F5B700" opacity=".9"></rect><rect x="65" y="135" width="15" height="15" fill="#F5B700" opacity=".4"></rect><rect x="50" y="150" width="15" height="15" fill="#F5B700" opacity=".7"></rect><rect x="80" y="165" width="15" height="15" fill="#F5B700" opacity=".5"></rect><rect x="35" y="180" width="15" height="15" fill="#F5B700" opacity=".3"></rect><rect x="65" y="180" width="15" height="15" fill="#F5B700" opacity=".8"></rect>
+<rect x="20" y="120" width="30" height="30" fill="none" stroke="#F4F1EA" stroke-width="2" style="animation: scan 4s steps(1) infinite"></rect>
+</g>
+<g style="animation: float 5s ease-in-out infinite">
+<rect x="176" y="96" width="62" height="140" rx="6" fill="#2A2410" stroke="#F5B700" stroke-width="1.5"></rect>
+<rect x="168" y="90" width="62" height="140" rx="6" fill="#2A2410" stroke="#F5B700" stroke-width="1.5"></rect>
+<rect x="160" y="84" width="62" height="140" rx="6" fill="#332B10" stroke="#F5B700" stroke-width="1.5"></rect>
+</g>
+<g style="animation: float 5s .6s ease-in-out infinite">
+<rect x="288" y="128" width="44" height="88" rx="6" fill="#2A2410" stroke="#F5B700" stroke-width="1.5"></rect>
+<rect x="280" y="122" width="44" height="88" rx="6" fill="#2A2410" stroke="#F5B700" stroke-width="1.5"></rect>
+<rect x="272" y="116" width="44" height="88" rx="6" fill="#332B10" stroke="#F5B700" stroke-width="1.5"></rect>
+</g>
+<g fill="#22252A" stroke="#F4F1EA" stroke-width="1.5">
+<circle cx="378" cy="110" r="9"></circle><circle cx="378" cy="140" r="9"></circle><circle cx="378" cy="170" r="9"></circle><circle cx="378" cy="200" r="9"></circle><circle cx="378" cy="230" r="9"></circle>
+</g>
+<circle cx="462" cy="140" r="12" fill="#F5B700" style="animation: glow 2s ease-in-out infinite"></circle>
+<circle cx="462" cy="200" r="12" fill="#22252A" stroke="#F4F1EA" stroke-width="1.5"></circle>
+<path d="M456 140l4 4 8-8" stroke="#0D0E10" stroke-width="2.5" fill="none"></path>
+<g font-family="JetBrains Mono, monospace" font-size="12" fill="#A7A39A" text-anchor="middle">
+<text x="65" y="300">entrada</text><text x="200" y="300">convolução</text><text x="302" y="300">pooling</text><text x="378" y="300">densa</text><text x="462" y="300">classe</text>
+</g>
+</svg>
+</div>
+</article>
+</section>
+
+<section id="contato" style="max-width: 1280px; margin: 0 auto; padding: 120px 40px 120px">
+<p style="margin: 0 0 16px; font-family: 'JetBrains Mono', monospace; font-size: 15px; color: #F5B700">03 — Contato</p>
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: end; justify-content: space-between; margin-bottom: 56px">
+<h2 class="split" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(56px, 8vw, 128px); line-height: .9; letter-spacing: -.04em">Vamos<br><span style="color: #F5B700">conversar?</span></h2>
+<p style="margin: 0; max-width: 380px; font-size: 19px; line-height: 1.6; color: #CFCBC2">Estou aberto a oportunidades. Me chama em qualquer uma dessas redes.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px">
+<a class="ct" href="https://www.linkedin.com/in/gustavo-neves-gn19022001/" target="_blank" rel="noopener" data-reveal style="display: flex; flex-direction: column; gap: 48px; padding: 32px; border-radius: 28px; background: #16181C; border: 1px solid #2A2C31; text-decoration: none">
+<span style="display: flex; justify-content: space-between; align-items: center">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"></rect><path d="M8 10.5V16M8 7.6v.1M12 16v-3.2a2.3 2.3 0 0 1 4.6 0V16M12 10.5V16"></path></svg>
+<span class="ar" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #3A3D43; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></span>
+<span style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; letter-spacing: -.02em">LinkedIn</span>
+<span class="hd" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A7A39A">in/gustavo-neves-gn19022001</span></span></a>
+<a class="ct" href="https://github.com/GustavoNeves1902" target="_blank" rel="noopener" data-reveal style="display: flex; flex-direction: column; gap: 48px; padding: 32px; border-radius: 28px; background: #16181C; border: 1px solid #2A2C31; text-decoration: none">
+<span style="display: flex; justify-content: space-between; align-items: center">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"></path></svg>
+<span class="ar" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #3A3D43; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></span>
+<span style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; letter-spacing: -.02em">GitHub</span>
+<span class="hd" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A7A39A">GustavoNeves1902</span></span></a>
+<a class="ct" href="https://www.instagram.com/_gustavo_neves/" target="_blank" rel="noopener" data-reveal style="display: flex; flex-direction: column; gap: 48px; padding: 32px; border-radius: 28px; background: #16181C; border: 1px solid #2A2C31; text-decoration: none">
+<span style="display: flex; justify-content: space-between; align-items: center">
+<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"></circle></svg>
+<span class="ar" style="width: 52px; height: 52px; border-radius: 50%; border: 1px solid #3A3D43; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"></path></svg></span></span>
+<span style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 36px; letter-spacing: -.02em">Instagram</span>
+<span class="hd" style="font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #A7A39A">@_gustavo_neves</span></span></a>
+</div>
+</section>
+
+<footer style="max-width: 1280px; margin: 0 auto; padding: 40px 40px 56px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; border-top: 1px solid #2A2C31; font-size: 14px; color: #A7A39A">
+<span>Gustavo Henrique de Almeida Neves · Foz do Iguaçu, PR</span>
+<span style="font-family: 'JetBrains Mono', monospace">feito com café e código · 2026</span>
+</footer>
+</div>
+<script src="js/main.js" defer></script>
+</body>
+</html>
