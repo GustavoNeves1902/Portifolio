@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/projetos/pti360", "destination": "/projetos/pti360/", "permanent": true },
+    { "source": "/projetos/foz", "destination": "/projetos/foz/", "permanent": true }
+  ]
+}

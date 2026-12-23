@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foz em Pontos — Guia do visitante</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  /* =========================================================
+     CONFIGURAÇÃO
+     Cole aqui sua chave da API do Google Maps (Maps JavaScript API).
+     Com chave: o mapa desliza suavemente e todos os pontos aparecem,
+     com o ponto atual piscando.
+     Sem chave: usa o Leaflet com o mapa do OpenStreetMap (tema escuro),
+     que também desliza de um ponto ao outro e não precisa de chave.
+     ========================================================= */
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const GOOGLE_MAPS_KEY = ""; // ex.: "AIzaSy..."
+  // Opcional: chave gratuita da CARTO (carto.com/basemaps/apikey) para o mapa escuro original.
+  // Sem ela, a página usa o mapa do OpenStreetMap escurecido, que não precisa de chave.
+  const CARTO_KEY = "";
+</script>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: #0B1619; color: #E8F0EE;
+    font: 16px/1.55 Inter, system-ui, sans-serif;
+  }
+
+  .shell { height: 100vh; display: flex; gap: 24px; padding: 24px; }
+  @media (min-width: 821px) { body { overflow: hidden; } }   /* no computador, tudo cabe na tela*/
+
+  /* ---------- Mapa (retângulo à esquerda) ---------- */
+  .map-box {
+    position: relative; flex: 1 1 60%;
+    border-radius: 20px; overflow: hidden;
+    background: #13272C; border: 1px solid #1E3338;
+  }
+  #map { width: 100%; height: 100%; border: 0; display: block; }
+
+  /* ponto vermelho piscando */
+  .pin { position: relative; width: 22px; height: 22px; }
+  .pin .dot {
+    position: absolute; inset: 0; border-radius: 50%;
+    background: #FF3B30; border: 2px solid #fff;
+    box-shadow: 0 1px 4px rgba(0,0,0,.4);
+    display: grid; place-items: center;            /* número no centro */
+    color: #fff; font: 700 11px/1 Inter, system-ui, sans-serif;
+  }
+  .pin.active { width: 28px; height: 28px; }
+  .pin.active .dot { font-size: 13px; }
+  .pin.active .dot { border-width: 3px; }
+  .pin.active::before, .pin.active::after {
+    content: ""; position: absolute; inset: 0; border-radius: 50%;
+    background: #FF3B30; animation: ping 1.6s cubic-bezier(.2,.6,.3,1) infinite;
+  }
+  .pin.active::after { animation-delay: .8s; }
+  @keyframes ping { from { transform: scale(1); opacity: .7; } to { transform: scale(4); opacity: 0; } }
+
+  /* caixa fixa para o ponto não sair do lugar quando cresce */
+  .pinbox { width: 28px; height: 28px; display: grid; place-items: center; }
+  .leaflet-container { background: #0E1416; font: inherit; }
+  /* escurece o mapa claro do OpenStreetMap (inverte as cores e ajusta o tom) */
+  .dark-tiles { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }
+  .leaflet-control-attribution { background: rgba(11,22,25,.7) !important; color: #8FA6A8 !important; }
+  .leaflet-control-attribution a { color: #B9C9C8 !important; }
+
+  .progress { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%);
+    display: flex; gap: 6px; padding: 8px 10px; border-radius: 999px; background: rgba(11,22,25,.75); }
+  .progress span { width: 6px; height: 6px; border-radius: 3px; background: #4B6266; transition: width .4s, background .4s; }
+  .progress span.on { width: 22px; background: #FF3B30; }
+  .progress span.done { background: #9A3A33; }
+
+  /* ---------- Descrição (à direita) ---------- */
+  .panel {
+    flex: 0 0 420px; display: flex; flex-direction: column; gap: 24px;
+    padding: 8px 8px 0; overflow-y: auto;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand b { font: 700 17px "Space Grotesk", sans-serif; }
+  .brand small { margin-left: auto; color: #8FA6A8; font-size: 12px; }
+
+  .card { display: flex; flex-direction: column; gap: 14px; flex: 1 0 auto; }
+  .card.swap { animation: fade .45s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .meta { display: flex; align-items: center; gap: 10px; font-size: 13px; color: #8FA6A8; }
+  .meta .num { font: 700 15px "Space Grotesk", sans-serif; color: #FF5A4E; }
+  .meta i { width: 4px; height: 4px; border-radius: 50%; background: #4B6266; }
+  h1 { margin: 0; font: 700 40px/1.05 "Space Grotesk", sans-serif; color: #F4F8F7; }
+  .card p { margin: 0; color: #B9C9C8; }
+  dl { margin: 4px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  dl div { background: #13272C; border-radius: 10px; padding: 12px 14px; }
+  dt { font-size: 12px; color: #8FA6A8; }
+  dd { margin: 4px 0 0; font-size: 14px; font-weight: 500; }
+  .go {
+    align-self: flex-start; display: inline-flex; align-items: center; gap: 8px;
+    min-height: 44px; padding: 0 18px; border-radius: 999px;
+    background: #FF3B30; color: #fff; font-weight: 600; font-size: 14px; text-decoration: none;
+  }
+  .go:hover { background: #E5322A; }
+
+  .stops { display: flex; flex-direction: column; gap: 2px; }
+  .stops button {
+    display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 10px;
+    border: 0; border-radius: 8px; background: none; color: #8FA6A8;
+    font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+  }
+  .stops button:hover { background: rgba(255,255,255,.06); }
+  .stops button span { width: 8px; height: 8px; border-radius: 50%; background: #2F474C; flex: none; }
+  .stops button.done span { background: #9A3A33; }
+  .stops button.on { color: #F4F8F7; font-weight: 600; }
+  .stops button.on span { background: #FF3B30; }
+
+  /* localização do visitante (bolinha azul) */
+  .me {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: #2F80FF; border: 3px solid #fff; box-sizing: border-box;
+    box-shadow: 0 0 0 6px rgba(47,128,255,.25), 0 1px 4px rgba(0,0,0,.4);
+  }
+  .me-item {
+    display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 10px;
+    border: 1px solid #1E3338; border-radius: 10px; background: #102328;
+    color: #CFE0FF; font: inherit; font-size: 14px; text-align: left; cursor: pointer;
+  }
+  .me-item:hover { background: #14303A; }
+  .me-item .me { width: 14px; height: 14px; border-width: 2px; box-shadow: 0 0 0 4px rgba(47,128,255,.25); flex: none; }
+  .me-item small { margin-left: auto; color: #8FA6A8; font-size: 12px; }
+  .me-item.on { border-color: #2F80FF; color: #fff; font-weight: 600; }
+
+  .foot { display: flex; align-items: center; gap: 10px; border-top: 1px solid #1E3338; padding: 16px 0 24px; color: #8FA6A8; font-size: 13px; }
+  .foot button {
+    flex: 1; min-height: 48px; border-radius: 999px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid #2A4146; background: none; color: #E8F0EE; font: inherit; font-size: 15px; font-weight: 600;
+  }
+  .foot button.next { background: #E8F0EE; color: #0B1619; border: 0; }
+  .foot button:disabled { opacity: .35; cursor: default; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ghost {
+    display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+    border-radius: 999px; border: 1px solid #2A4146; background: none; color: #E8F0EE;
+    font: inherit; font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .ghost:hover { background: rgba(255,255,255,.06); }
+  a.ghost { text-decoration: none; }
+
+  /* galeria de fotos */
+  .gallery {
+    position: fixed; inset: 0; z-index: 2000; display: grid; place-items: center;
+    background: rgba(3,8,10,.88); padding: 24px;
+  }
+  .gallery[hidden] { display: none; }
+  .g-box { width: min(1000px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 14px; }
+  .g-head { display: flex; align-items: center; gap: 12px; }
+  .g-head h2 { margin: 0; font: 700 22px "Space Grotesk", sans-serif; }
+  .g-head span { color: #8FA6A8; font-size: 14px; }
+  .g-head button { margin-left: auto; }
+  .g-stage {
+    position: relative; aspect-ratio: 16 / 10; max-height: 70vh; border-radius: 14px; overflow: hidden;
+    background: #0F1E22; display: grid; place-items: center;
+  }
+  /* mostra a foto inteira, sem cortar e sem esticar além do tamanho original */
+  .g-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 6px; }
+  .g-stage .g-nav { position: absolute; top: 50%; transform: translateY(-50%); }
+  .g-stage #gPrev { left: 12px; } .g-stage #gNext { right: 12px; }
+  .g-round {
+    width: 44px; height: 44px; border-radius: 50%; border: 0; display: grid; place-items: center;
+    background: rgba(11,22,25,.75); color: #fff; cursor: pointer;
+  }
+  .g-empty { max-width: 420px; padding: 24px; text-align: center; color: #B9C9C8; }
+  .g-empty code { color: #F4F8F7; }
+  .g-thumbs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+  .g-thumbs button { flex: none; width: 84px; height: 56px; padding: 0; border-radius: 8px; overflow: hidden;
+    border: 2px solid transparent; background: #0F1E22; cursor: pointer; opacity: .6; }
+  .g-thumbs button.on { border-color: #FF3B30; opacity: 1; }
+  .g-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  button:focus-visible, a:focus-visible { outline: 2px solid #FF5A4E; outline-offset: 2px; }
+
+  /* ---------- Celular: mapa em cima, descrição embaixo ---------- */
+  @media (max-width: 820px) {
+    /* no celular a página rola normalmente; só os botões trocam de ponto */
+    .shell { height: auto; flex-direction: column; padding: 12px; gap: 12px; }
+    .map-box { flex: none; height: 45vh; }
+    .panel { flex: none; padding: 4px; overflow: visible; }
+    h1 { font-size: 30px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+
+  <section class="map-box" aria-label="Mapa">
+    <div id="map"></div>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </section>
+
+  <aside class="panel">
+    <div class="brand">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FF3B30" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+      <b>Foz em Pontos</b>
+      <small>Guia do visitante</small>
+    </div>
+
+    <article class="card" id="card" aria-live="polite">
+      <div class="meta"><span class="num" id="num">01</span><span id="total">de 07</span><i></i><span id="kind"></span></div>
+      <h1 id="name"></h1>
+      <p id="text"></p>
+      <dl>
+        <div><dt>Região</dt><dd id="area"></dd></div>
+        <div><dt>Dica</dt><dd id="tip"></dd></div>
+      </dl>
+      <div class="actions">
+        <a class="go" id="go" href="#" target="_blank" rel="noopener">Como chegar
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+        </a>
+        <a class="ghost" id="ticket" href="#" target="_blank" rel="noopener" hidden>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg>
+          Comprar ingresso
+        </a>
+        <button class="ghost" id="photosBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg>
+          Ver fotos
+        </button>
+      </div>
+    </article>
+
+    <button class="me-item" id="meBtn">
+      <span class="me" aria-hidden="true"></span>Minha localização
+      <small id="meStatus">Toque para ativar</small>
+    </button>
+    <nav class="stops" id="stops" aria-label="Pontos turísticos"></nav>
+
+    <div class="foot">
+      <button id="prev" aria-label="Ponto anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Anterior</button>
+      <button id="next" class="next">Próximo<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+  </aside>
+</div>
+
+<div class="gallery" id="gallery" role="dialog" aria-modal="true" aria-labelledby="gTitle" hidden>
+  <div class="g-box">
+    <div class="g-head">
+      <h2 id="gTitle"></h2><span id="gCount"></span>
+      <button class="g-round" id="gClose" aria-label="Fechar fotos"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="g-stage">
+      <img id="gImg" alt="">
+      <p class="g-empty" id="gEmpty" hidden></p>
+      <button class="g-round g-nav" id="gPrev" aria-label="Foto anterior"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button class="g-round g-nav" id="gNext" aria-label="Próxima foto"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <div class="g-thumbs" id="gThumbs"></div>
+  </div>
+</div>
+
+<script>
+{
+  // ---------- Fotos ----------
+  // Cada ponto tem "pasta" (dentro de fotos/) e "fotos" (os arquivos dessa pasta, na ordem).
+  // Ao adicionar ou remover uma foto, atualize a lista do ponto aqui embaixo.
+
+  // ---------- Pontos turísticos (edite à vontade) ----------
+  const PLACES = [
+    { name: "Usina de Itaipu", pasta: "itaipu", fotos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg"], ingresso: "https://www.turismoitaipu.com.br/", kind: "Engenharia", lat: -25.4083, lng: -54.5888, zoom: 14,
+      area: "Norte, no rio Paraná", tip: "Reserve a visita guiada",
+      text: "Hidrelétrica binacional do Brasil e do Paraguai. A visita passa pela barragem e pode incluir o Refúgio Biológico e o Ecomuseu." },
+    { name: "Templo Budista", pasta: "templo-budista", fotos: ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"], kind: "Cultura", lat: -25.4750, lng: -54.5986, zoom: 16,
+      area: "Jardim Califórnia", tip: "Vá no fim da tarde",
+      text: "Templo de tradição chinesa com jardins, dezenas de estátuas e uma grande imagem de Buda de frente para o Paraguai." },
+    { name: "Ponte da Amizade", pasta: "ponte-da-amizade", fotos: ["1.jpg", "2.jpg"], kind: "Fronteira", lat: -25.5092, lng: -54.6015, zoom: 15,
+      area: "Divisa com o Paraguai", tip: "Leve documento",
+      text: "Liga Foz do Iguaçu a Ciudad del Este sobre o rio Paraná. É o caminho para as compras do lado paraguaio." },
+    { name: "Mesquita Omar Ibn Al-Khattab", pasta: "mesquita", fotos: ["1.jpg", "2.jpg"], kind: "Cultura", lat: -25.5208, lng: -54.5785, zoom: 16,
+      area: "Centro", tip: "Confira os horários",
+      text: "Mesquita da comunidade árabe da cidade, aberta à visitação em horários definidos. Arquitetura marcada pela cúpula e pelos minaretes." },
+    { name: "Marco das Três Fronteiras", pasta: "marco-tres-fronteiras", fotos: ["1.jpg", "2.jpg", "3.jpg"], ingresso: "https://www.marcodastresfronteiras.com.br/", kind: "Mirante", lat: -25.5926, lng: -54.5895, zoom: 15,
+      area: "Encontro dos rios", tip: "Fique para o pôr do sol",
+      text: "No encontro dos rios Paraná e Iguaçu, dá para ver o Paraguai e a Argentina ao mesmo tempo. À noite tem espetáculo de luzes." },
+    { name: "Parque das Aves", pasta: "parque-das-aves", fotos: ["1.jpg", "2.jpg", "3.jpg"], ingresso: "https://www.parquedasaves.com.br/", kind: "Natureza", lat: -25.6136, lng: -54.4831, zoom: 16,
+      area: "Rodovia das Cataratas", tip: "Combine com as Cataratas",
+      text: "Viveiros de imersão na Mata Atlântica com aves resgatadas, muitas ameaçadas. Fica em frente à entrada do Parque Nacional." },
+    { name: "Cataratas do Iguaçu", pasta: "cataratas", fotos: ["1.jpg", "3.jpg", "4.jpg"], ingresso: "https://cataratasdoiguacu.com.br/", kind: "Natureza", lat: -25.61436, lng: -54.47944, zoom: 16,   // entrada: Centro de Visitantes (25°36'51.7"S 54°28'46.0"W)
+      area: "Entrada do Parque Nacional", tip: "Chegue cedo",
+      text: "Conjunto de cerca de 275 quedas na divisa com a Argentina, Patrimônio Natural da Humanidade. A entrada fica em frente ao Parque das Aves; de lá, os ônibus do parque levam até a trilha, que termina na Garganta do Diabo." }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  let current = 0;
+  let map = null, markers = [];       // modo com chave
+  let lmap = null, lmarkers = [];    // modo sem chave (Leaflet)
+  let GMarker = null;
+  let me = null, watchId = null, meMarker = null, meCircle = null, wantFly = false; // GPS
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---------- Lista lateral e barrinha de progresso ----------
+  $("stops").innerHTML = PLACES.map((p, i) =>
+    `<button data-i="${i}"><span></span>${p.name}</button>`).join("");
+  $("progress").innerHTML = PLACES.map(() => "<span></span>").join("");
+  $("total").textContent = "de " + String(PLACES.length).padStart(2, "0");
+
+  // ---------- Mostrar um ponto ----------
+  // no celular os botões ficam lá embaixo: ao trocar de ponto, volta ao topo para ver o mapa
+  const phone = matchMedia("(max-width: 820px)");
+  function toTop() {
+    if (phone.matches) window.scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+  }
+  function go(i) { show(i); toTop(); }
+
+  function show(i) {
+    current = Math.max(0, Math.min(PLACES.length - 1, i));
+    const p = PLACES[current];
+
+    // texto
+    $("num").textContent = String(current + 1).padStart(2, "0");
+    $("kind").textContent = p.kind;
+    $("name").textContent = p.name;
+    $("text").textContent = p.text;
+    $("area").textContent = p.area;
+    $("tip").textContent = p.tip;
+    $("go").href = `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+    // botão de ingresso só aparece nos pontos que cobram entrada (site oficial)
+    $("ticket").hidden = !p.ingresso;
+    if (p.ingresso) $("ticket").href = p.ingresso;
+    const card = $("card");
+    card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap");
+
+    // desativa "Anterior" no primeiro ponto e "Próximo" no último
+    $("prev").disabled = current === 0;
+    $("next").disabled = current === PLACES.length - 1;
+
+    // lista e progresso
+    $("meBtn").classList.remove("on");
+    document.querySelectorAll("#stops button").forEach((b, k) => {
+      b.classList.toggle("on", k === current);
+      b.classList.toggle("done", k < current);
+      b.toggleAttribute("aria-current", k === current);
+    });
+    document.querySelectorAll("#progress span").forEach((s, k) => {
+      s.className = k === current ? "on" : (k < current ? "done" : "");
+    });
+
+    // mapa: desliza até o novo ponto
+    if (map) {
+      flyGoogle(p);
+      // o ponto antigo para de piscar; o novo começa
+      markers.forEach((m, k) => m.content.querySelector(".pin").classList.toggle("active", k === current));
+    } else if (lmap) {
+      if (calm) lmap.setView([p.lat, p.lng], p.zoom);
+      else lmap.flyTo([p.lat, p.lng], p.zoom, { duration: 1.6 });
+      lmarkers.forEach((m, k) => m.getElement()?.querySelector(".pin").classList.toggle("active", k === current));
+    }
+  }
+
+  // Google Maps: animação própria (afasta, desliza e aproxima)
+  let anim = 0;
+  function flyGoogle(p) {
+    cancelAnimationFrame(anim);
+    const from = map.getCenter(), z0 = map.getZoom();
+    const a = { lat: from.lat(), lng: from.lng() }, b = { lat: p.lat, lng: p.lng };
+    if (calm) { map.moveCamera({ center: b, zoom: p.zoom }); return; }
+    const dist = Math.hypot(b.lat - a.lat, b.lng - a.lng);
+    const dip = Math.min(3, Math.max(0, Math.log2(dist * 60)));   // quanto afasta no meio
+    const T = 1600, t0 = performance.now();
+    const ease = (t) => t < .5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2;
+    (function frame(now) {
+      const t = Math.min(1, (now - t0) / T), e = ease(t);
+      map.moveCamera({
+        center: { lat: a.lat + (b.lat - a.lat) * e, lng: a.lng + (b.lng - a.lng) * e },
+        zoom: z0 + (p.zoom - z0) * e - dip * Math.sin(Math.PI * t)
+      });
+      if (t < 1) anim = requestAnimationFrame(frame);
+    })(t0);
+  }
+
+  // ---------- Modo 1: Google Maps JavaScript API (com chave) ----------
+  window.initMap = async function () {
+    const { Map } = await google.maps.importLibrary("maps");
+    const { AdvancedMarkerElement } = await google.maps.importLibrary("marker");
+    GMarker = AdvancedMarkerElement;
+    const p = PLACES[current];
+    map = new Map($("map"), {
+      center: { lat: p.lat, lng: p.lng }, zoom: p.zoom,
+      mapId: "DEMO_MAP_ID",            // troque pelo seu Map ID, se tiver
+      mapTypeControl: true, streetViewControl: false, fullscreenControl: false,
+      gestureHandling: "cooperative"  // no mapa, zoom com Ctrl + rolagem
+    });
+    markers = PLACES.map((pl, k) => {
+      const el = document.createElement("div");
+      el.className = "pinbox";
+      el.innerHTML = `<div class="pin"><div class="dot">${k + 1}</div></div>`;
+      el.style.transform = "translateY(50%)"; // centraliza o ponto na coordenada
+      const m = new AdvancedMarkerElement({ map, position: { lat: pl.lat, lng: pl.lng }, content: el, title: pl.name });
+      m.addListener("click", () => show(k));
+      return m;
+    });
+    show(current);
+    drawMe();
+  };
+
+  // ---------- Modo 2: Leaflet + OpenStreetMap (sem chave) ----------
+  function useLeaflet() {
+    const p = PLACES[current];
+    lmap = L.map("map", {
+      scrollWheelZoom: false,          // a rolagem do mouse rola a página, não dá zoom
+      dragging: !L.Browser.mobile      // no celular, um dedo rola a página; zoom com pinça ou + / −
+    })
+      .setView([p.lat, p.lng], p.zoom);
+    const osm = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+    if (CARTO_KEY) {
+      L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`, {
+        maxZoom: 20, attribution: osm + ' &copy; <a href="https://carto.com/attributions">CARTO</a>'
+      }).addTo(lmap);
+    } else {
+      // mapa padrão do OpenStreetMap, escurecido por CSS (classe .dark-tiles)
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: osm, className: "dark-tiles"
+      }).addTo(lmap);
+    }
+    lmarkers = PLACES.map((pl, k) => L.marker([pl.lat, pl.lng], {
+      title: pl.name,
+      icon: L.divIcon({ className: "", iconSize: [28, 28], iconAnchor: [14, 14],
+        html: `<div class="pinbox"><div class="pin"><div class="dot">${k + 1}</div></div></div>` })
+    }).on("click", () => show(k)).addTo(lmap));
+    show(current);
+    drawMe();
+  }
+
+  if (GOOGLE_MAPS_KEY) {
+    const s = document.createElement("script");
+    s.src = `https://maps.googleapis.com/maps/api/js?key=${GOOGLE_MAPS_KEY}&v=weekly&callback=initMap&loading=async`;
+    s.async = true;
+    s.onerror = useLeaflet;
+    document.head.appendChild(s);
+    show(current);
+  } else {
+    useLeaflet();
+  }
+
+  // ---------- Localização do visitante (GPS) ----------
+  // Só funciona em https ou localhost (o navegador bloqueia em arquivo aberto direto).
+
+  function meStatus(t) { $("meStatus").textContent = t; }
+
+  function locate(fly) {
+    wantFly = fly;
+    if (watchId !== null) { if (me && fly) flyToMe(); return; }
+    if (!navigator.geolocation) { meStatus("Sem GPS neste navegador"); return; }
+    meStatus("Localizando…");
+    watchId = navigator.geolocation.watchPosition((pos) => {
+      me = { lat: pos.coords.latitude, lng: pos.coords.longitude, acc: pos.coords.accuracy };
+      meStatus("Você está aqui");
+      drawMe();
+      if (wantFly) { wantFly = false; flyToMe(); }
+    }, (err) => {
+      watchId = null;
+      meStatus(err.code === 1 ? "Permissão negada" : "Não foi possível localizar");
+    }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 15000 });
+  }
+
+  // desenha (ou atualiza) a bolinha azul e o círculo de precisão
+  function drawMe() {
+    if (!me) return;
+    if (lmap) {
+      const ll = [me.lat, me.lng];
+      if (!meMarker) {
+        meCircle = L.circle(ll, { radius: me.acc, color: "#2F80FF", weight: 1, fillOpacity: .12 }).addTo(lmap);
+        meMarker = L.marker(ll, { title: "Você está aqui", zIndexOffset: 1000,
+          icon: L.divIcon({ className: "", iconSize: [18, 18], iconAnchor: [9, 9], html: '<div class="me"></div>' })
+        }).addTo(lmap);
+      } else { meMarker.setLatLng(ll); meCircle.setLatLng(ll).setRadius(me.acc); }
+    } else if (map && GMarker) {
+      if (!meMarker) {
+        const el = document.createElement("div");
+        el.className = "me"; el.style.transform = "translateY(50%)";
+        meMarker = new GMarker({ map, position: me, content: el, title: "Você está aqui", zIndex: 1000 });
+      } else meMarker.position = { lat: me.lat, lng: me.lng };
+    }
+  }
+
+  function flyToMe() {
+    $("meBtn").classList.add("on");
+    document.querySelectorAll("#stops button").forEach((b) => b.classList.remove("on"));
+    if (lmap) { if (calm) lmap.setView([me.lat, me.lng], 16); else lmap.flyTo([me.lat, me.lng], 16, { duration: 1.6 }); }
+    else if (map) flyGoogle({ lat: me.lat, lng: me.lng, zoom: 16 });
+  }
+
+  $("meBtn").addEventListener("click", () => { locate(true); toTop(); });
+
+  // se a pessoa já autorizou antes, mostra a bolinha azul sem perguntar de novo
+  navigator.permissions?.query({ name: "geolocation" })
+    .then((r) => { if (r.state === "granted") locate(false); })
+    .catch(() => {});
+
+  // ---------- Galeria de fotos ----------
+  let gPhotos = [], gi = 0, gOpen = false;
+
+  // monta o caminho de cada foto listada no ponto (sem tentar arquivos que não existem)
+  function photosOf(p) {
+    return (p.fotos || []).map((f) => `fotos/${p.pasta}/${f}`);
+  }
+
+  function gShow(i) {
+    const p = PLACES[current], has = gPhotos.length > 0;
+    $("gImg").hidden = !has; $("gPrev").hidden = $("gNext").hidden = gPhotos.length < 2;
+    $("gEmpty").hidden = has;
+    if (!has) {
+      $("gCount").textContent = "";
+      $("gEmpty").innerHTML = `Ainda não há fotos deste ponto.<br>Coloque as imagens em <code>fotos/${p.pasta}/</code> e liste os arquivos no campo <code>fotos</code> do ponto.`;
+      return;
+    }
+    gi = (i + gPhotos.length) % gPhotos.length;
+    $("gImg").src = gPhotos[gi];
+    $("gImg").alt = `${p.name}, foto ${gi + 1}`;
+    $("gCount").textContent = `${gi + 1} de ${gPhotos.length}`;
+    $("gThumbs").querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === gi));
+  }
+
+  async function openGallery() {
+    const p = PLACES[current];
+    gOpen = true;
+    $("gTitle").textContent = p.name;
+    $("gallery").hidden = false;
+    $("gClose").focus();
+    gPhotos = []; $("gThumbs").innerHTML = ""; $("gCount").textContent = "Carregando…";
+    $("gImg").hidden = true; $("gEmpty").hidden = true;
+    gPhotos = photosOf(p);
+    $("gThumbs").innerHTML = gPhotos.map((src, k) =>
+      `<button data-k="${k}" aria-label="Foto ${k + 1}"><img src="${src}" alt=""></button>`).join("");
+    gShow(0);
+  }
+
+  function closeGallery() {
+    gOpen = false; $("gallery").hidden = true; $("photosBtn").focus();
+  }
+
+  $("photosBtn").addEventListener("click", openGallery);
+  $("gClose").addEventListener("click", closeGallery);
+  $("gPrev").addEventListener("click", () => gShow(gi - 1));
+  $("gNext").addEventListener("click", () => gShow(gi + 1));
+  $("gThumbs").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) gShow(+b.dataset.k); });
+  $("gallery").addEventListener("click", (e) => { if (e.target === $("gallery")) closeGallery(); });
+
+  // ---------- Navegação: só pelos botões e pela lista ----------
+  // (a rolagem e o deslizar do dedo ficam livres para rolar a página)
+  window.addEventListener("keydown", (e) => {
+    if (!gOpen) return;               // na galeria: setas trocam a foto, Esc fecha
+    if (e.key === "Escape") closeGallery();
+    if (e.key === "ArrowLeft") gShow(gi - 1);
+    if (e.key === "ArrowRight") gShow(gi + 1);
+  });
+
+  $("prev").addEventListener("click", () => go(current - 1));
+  $("next").addEventListener("click", () => go(current + 1));
+  $("stops").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (b) go(+b.dataset.i);
+  });
+}
+</script>
+</body>
+</html>
