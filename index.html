@@ -6,7 +6,7 @@
     <title>Gustavo Neves — Portfólio</title>
     <meta
       name="description"
-      content="Gustavo Neves, recém-formado em Ciência da Computação pela Unioeste em Foz do Iguaçu. História, experiências, projetos e contato."
+      content="Gustavo Neves, bacharel em Ciência da Computação pela Unioeste em Foz do Iguaçu. História, experiências, projetos e contato."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -57,14 +57,14 @@
           aria-label="Principal"
           style="display: flex; flex-wrap: wrap; gap: 28px; font-size: 15px"
         >
+          <a href="#projetos" style="text-decoration: none; padding: 12px 0"
+            >Projetos</a
+          >
           <a href="#historia" style="text-decoration: none; padding: 12px 0"
             >História</a
           >
           <a href="#experiencias" style="text-decoration: none; padding: 12px 0"
             >Experiências</a
-          >
-          <a href="#projetos" style="text-decoration: none; padding: 12px 0"
-            >Projetos</a
           >
           <a href="#contato" style="text-decoration: none; padding: 12px 0"
             >Contato</a
@@ -122,7 +122,7 @@
             "
             data-type
           >
-            // recém-formado em Ciência da Computação
+            // bacharel em Ciência da Computação
           </p>
           <h1
             id="hero-title"
@@ -148,9 +148,8 @@
               animation: rise 0.9s 0.25s both;
             "
           >
-            Tenho 25 anos, nasci em Diamantina-MG e acabei de me formar em
-            Ciência da Computação na Unioeste, em Foz do Iguaçu. Aqui está o que
-            eu fiz até agora.
+            Bacharel em Ciência da Computação pela Unioeste, campus Foz do
+            Iguaçu. Aqui está o que eu fiz até agora.
           </p>
           <div
             style="
@@ -161,7 +160,7 @@
             "
           >
             <a
-              href="#historia"
+              href="#projetos"
               style="
                 display: inline-flex;
                 align-items: center;
@@ -174,7 +173,7 @@
                 font-weight: 600;
                 text-decoration: none;
               "
-              >Conheça minha história
+              >Ver projetos
               <svg
                 width="18"
                 height="18"
@@ -187,7 +186,7 @@
                 <path d="M12 5v14M5 12l7 7 7-7"></path></svg
             ></a>
             <a
-              href="#projetos"
+              href="#historia"
               style="
                 display: inline-flex;
                 align-items: center;
@@ -198,7 +197,7 @@
                 font-weight: 500;
                 text-decoration: none;
               "
-              >Ver projetos</a
+              >Conheça minha história</a
             >
           </div>
         </div>
@@ -214,69 +213,31 @@
         >
           <figure
             class="zoom drag"
-            data-depth="40"
+            data-depth="25"
             style="
               position: absolute;
-              left: 0;
-              top: 70px;
-              width: 58%;
-              margin: 0;
-              padding: 12px 12px 44px;
-              background: #f4f1ea;
-              rotate: -7deg;
-              box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-              animation: float 7s ease-in-out infinite;
-            "
-          >
-            <img
-              draggable="false"
-              src="assets/img/diamantina.jpg"
-              alt="Rua de pedra em Diamantina-MG"
-              style="
-                display: block;
-                width: 100%;
-                aspect-ratio: 4 / 3;
-                object-fit: cover;
-              "
-            />
-            <figcaption
-              style="
-                position: absolute;
-                left: 14px;
-                bottom: 12px;
-                font-family: &quot;JetBrains Mono&quot;, monospace;
-                font-size: 13px;
-                color: #2b2b2b;
-              "
-            >
-              Diamantina, MG
-            </figcaption>
-          </figure>
-          <figure
-            class="zoom drag"
-            data-depth="70"
-            style="
-              position: absolute;
-              right: 0;
+              left: 17%;
               top: 0;
-              width: 40%;
+              width: 66%;
+              z-index: 3;
               margin: 0;
-              padding: 10px 10px 40px;
+              padding: 14px 14px 48px;
               background: #f4f1ea;
-              rotate: 6deg;
-              box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+              rotate: 2deg;
+              box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
               animation: float 6s 1s ease-in-out infinite;
             "
           >
             <img
               draggable="false"
-              src="assets/img/bebe-2001.jpg"
-              alt="Gustavo bebê"
+              src="assets/img/gustavo.jpg"
+              alt="Gustavo de camisa branca de linho"
               style="
                 display: block;
                 width: 100%;
                 aspect-ratio: 3 / 4;
                 object-fit: cover;
+                object-position: 50% 30%;
               "
             />
             <figcaption
@@ -289,47 +250,6 @@
                 color: #2b2b2b;
               "
             >
-              2001
-            </figcaption>
-          </figure>
-          <figure
-            class="zoom drag"
-            data-depth="25"
-            style="
-              position: absolute;
-              right: 6%;
-              bottom: 0;
-              width: 64%;
-              margin: 0;
-              padding: 12px 12px 44px;
-              background: #f4f1ea;
-              rotate: 2deg;
-              box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
-              animation: float 8s 0.5s ease-in-out infinite;
-            "
-          >
-            <img
-              draggable="false"
-              src="assets/img/familia.jpg"
-              alt="Gustavo com os pais e a irmã num campo de girassóis"
-              style="
-                display: block;
-                width: 100%;
-                aspect-ratio: 4 / 3;
-                object-fit: cover;
-              "
-            />
-            <figcaption
-              style="
-                position: absolute;
-                left: 14px;
-                bottom: 12px;
-                font-family: &quot;JetBrains Mono&quot;, monospace;
-                font-size: 13px;
-                color: #2b2b2b;
-              "
-            >
-              família ♥
             </figcaption>
           </figure>
           <svg
@@ -373,47 +293,9 @@
         </div>
       </section>
 
-      <div
-        class="marquee-band"
-        style="
-          background: #f5b700;
-          color: #0d0e10;
-          padding: 22px 0;
-          rotate: -1.5deg;
-          margin: 0 -40px;
-        "
-      >
-        <div
-          style="
-            display: flex;
-            width: max-content;
-            gap: 40px;
-            font-family: &quot;Space Grotesk&quot;, sans-serif;
-            font-weight: 700;
-            font-size: 34px;
-            white-space: nowrap;
-          "
-          id="marquee"
-        >
-          <span
-            >Diamantina ✦ Foz do Iguaçu ✦ Medicina ✦ Ciência da Computação ✦
-            Unioeste ✦ PTI ✦</span
-          >
-          <span aria-hidden="true"
-            >Diamantina ✦ Foz do Iguaçu ✦ Medicina ✦ Ciência da Computação ✦
-            Unioeste ✦ PTI ✦</span
-          >
-        </div>
-      </div>
-
       <section
-        id="historia"
-        style="
-          max-width: 1280px;
-          margin: 0 auto;
-          padding: 140px 40px 40px;
-          position: relative;
-        "
+        id="projetos"
+        style="max-width: 1280px; margin: 0 auto; padding: 140px 40px 100px"
       >
         <p
           style="
@@ -423,598 +305,7 @@
             color: #f5b700;
           "
         >
-          01 — Minha história
-        </p>
-        <h2
-          class="split"
-          style="
-            margin: 0 0 100px;
-            max-width: 900px;
-            font-family: &quot;Space Grotesk&quot;, sans-serif;
-            font-size: clamp(40px, 5vw, 72px);
-            line-height: 1;
-            letter-spacing: -0.03em;
-          "
-        >
-          De uma cidade pequena em Minas até a computação na fronteira.
-        </h2>
-
-        <div
-          style="
-            display: flex;
-            flex-direction: column;
-            gap: 140px;
-            border-left: 2px solid #2a2c31;
-            padding-left: clamp(20px, 4vw, 56px);
-            position: relative;
-          "
-        >
-          <div
-            aria-hidden="true"
-            style="
-              position: absolute;
-              left: -2px;
-              top: 0;
-              width: 2px;
-              height: 100%;
-              background: #f5b700;
-              transform-origin: top;
-            "
-            id="timeline-line"
-          ></div>
-
-          <article
-            data-reveal
-            style="
-              display: grid;
-              grid-template-columns: repeat(
-                auto-fit,
-                minmax(min(100%, 420px), 1fr)
-              );
-              gap: 56px;
-              align-items: center;
-            "
-          >
-            <div style="display: flex; flex-direction: column; gap: 20px">
-              <span
-                class="big-num"
-                aria-hidden="true"
-                style="
-                  font-family: &quot;Space Grotesk&quot;, sans-serif;
-                  font-weight: 700;
-                  font-size: clamp(88px, 11vw, 168px);
-                  line-height: 0.85;
-                  color: transparent;
-                  -webkit-text-stroke: 2px #f5b700;
-                "
-                >2001</span
-              >
-              <h3
-                style="
-                  margin: 0;
-                  font-family: &quot;Space Grotesk&quot;, sans-serif;
-                  font-size: 36px;
-                  letter-spacing: -0.02em;
-                "
-              >
-                Diamantina, Minas Gerais
-              </h3>
-              <p
-                style="
-                  margin: 0;
-                  max-width: 460px;
-                  font-size: 19px;
-                  line-height: 1.6;
-                  color: #cfcbc2;
-                "
-              >
-                Nasci em 2001 em Diamantina, uma cidade pequena no interior de
-                Minas Gerais. Foi lá que tudo começou.
-              </p>
-            </div>
-            <div style="position: relative; height: 520px">
-              <div
-                class="zoom"
-                style="
-                  position: absolute;
-                  inset: 0 0 80px 18%;
-                  border-radius: 24px;
-                "
-              >
-                <img
-                  draggable="false"
-                  src="assets/img/diamantina.jpg"
-                  alt="Ladeira de pedra e igrejas de Diamantina ao entardecer"
-                  style="
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    display: block;
-                  "
-                />
-              </div>
-              <div
-                class="zoom"
-                style="
-                  position: absolute;
-                  left: 0;
-                  bottom: 0;
-                  width: 38%;
-                  aspect-ratio: 3 / 4;
-                  border-radius: 20px;
-                  border: 6px solid #0d0e10;
-                  animation: float 7s ease-in-out infinite;
-                "
-              >
-                <img
-                  draggable="false"
-                  src="assets/img/bebe-2001.jpg"
-                  alt="Gustavo ainda bebê sentado numa cadeirinha"
-                  style="
-                    width: 100%;
-                    height: 100%;
-                    object-fit: cover;
-                    display: block;
-                  "
-                />
-              </div>
-            </div>
-          </article>
-
-          <article
-            data-reveal
-            style="
-              display: grid;
-              grid-template-columns: repeat(
-                auto-fit,
-                minmax(min(100%, 420px), 1fr)
-              );
-              gap: 56px;
-              align-items: center;
-            "
-          >
-            <div style="display: flex; flex-direction: column; gap: 20px">
-              <span
-                style="
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
-                  font-size: 14px;
-                  color: #a7a39a;
-                "
-                >Escola · Minas Gerais</span
-              >
-              <h3
-                style="
-                  margin: 0;
-                  font-family: &quot;Space Grotesk&quot;, sans-serif;
-                  font-size: 36px;
-                  letter-spacing: -0.02em;
-                "
-              >
-                Ensino médio e o primeiro contato com a
-                <span style="color: #f5b700">informática</span>
-              </h3>
-              <p
-                style="
-                  margin: 0;
-                  max-width: 460px;
-                  font-size: 19px;
-                  line-height: 1.6;
-                  color: #cfcbc2;
-                "
-              >
-                Concluí o ensino médio no Colégio Tiradentes da Polícia Militar
-                de Minas Gerais em 2018.
-              </p>
-              <p
-                style="
-                  margin: 0;
-                  max-width: 460px;
-                  font-size: 19px;
-                  line-height: 1.6;
-                  color: #cfcbc2;
-                "
-              >
-                Também cursei dois semestres do Técnico em Informática no IFNMG,
-                mas não cheguei a terminar: na época, eu acreditava que queria
-                estudar Medicina. E foi então que eu e minha família nos mudamos para Foz do Iguaçu, em 2020.
-              </p>
-            </div>
-            <div style="position: relative; padding-bottom: 130px">
-              <figure
-                class="zoom"
-                style="margin: 0; border-radius: 24px; position: relative"
-              >
-                <img
-                  draggable="false"
-                  src="assets/img/colegio-tiradentes.jpg"
-                  alt="Gustavo, ao centro, de farda com dois colegas de uniforme de gala no Colégio Tiradentes"
-                  style="
-                    width: 100%;
-                    aspect-ratio: 4 / 3;
-                    object-fit: cover;
-                    display: block;
-                  "
-                />
-                <figcaption
-                  style="
-                    position: absolute;
-                    left: 16px;
-                    top: 16px;
-                    padding: 8px 14px;
-                    border-radius: 999px;
-                    background: #0d0e10;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 13px;
-                  "
-                >
-                  Colégio Tiradentes · PMMG
-                </figcaption>
-              </figure>
-              <div
-                style="
-                  position: absolute;
-                  right: -12px;
-                  bottom: 0;
-                  width: min(78%, 340px);
-                  padding: 22px 24px;
-                  border-radius: 20px;
-                  background: #16181c;
-                  border: 6px solid #0d0e10;
-                  rotate: 2deg;
-                  display: flex;
-                  flex-direction: column;
-                  gap: 10px;
-                  animation: float 7s ease-in-out infinite;
-                "
-              >
-                <img
-                  draggable="false"
-                  src="assets/img/ifnmg.jpg"
-                  alt="Logo do Instituto Federal do Norte de Minas Gerais, Campus Diamantina"
-                  style="
-                    width: 100%;
-                    display: block;
-                    border-radius: 12px;
-                    background: #fff;
-                    padding: 6px 10px;
-                    box-sizing: border-box;
-                  "
-                />
-                <div
-                  style="
-                    display: flex;
-                    align-items: center;
-                    justify-content: space-between;
-                    gap: 12px;
-                    margin-top: 4px;
-                  "
-                >
-                  <strong
-                    style="
-                      font-family: &quot;Space Grotesk&quot;, sans-serif;
-                      font-size: 19px;
-                      line-height: 1.15;
-                    "
-                    >Técnico em Informática</strong
-                  >
-                  <span
-                    style="
-                      flex-shrink: 0;
-                      padding: 6px 12px;
-                      border-radius: 999px;
-                      background: #0d0e10;
-                      font-family: &quot;JetBrains Mono&quot;, monospace;
-                      font-size: 12px;
-                      color: #f5b700;
-                    "
-                    >2 semestres</span
-                  >
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article
-            data-reveal
-            style="display: flex; flex-direction: column; gap: 32px"
-          >
-            <div
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                gap: 24px;
-                align-items: end;
-                justify-content: space-between;
-              "
-            >
-              <h3
-                style="
-                  margin: 0;
-                  font-family: &quot;Space Grotesk&quot;, sans-serif;
-                  font-size: clamp(40px, 5vw, 64px);
-                  line-height: 1;
-                  letter-spacing: -0.03em;
-                "
-              >
-                Essa é a minha <span style="color: #f5b700">família.</span>
-              </h3>
-              <p
-                style="
-                  margin: 0;
-                  max-width: 380px;
-                  font-size: 19px;
-                  line-height: 1.6;
-                  color: #cfcbc2;
-                "
-              >
-                Meus pais, minha irmã e eu, a caminho de Foz do Iguaçu.
-              </p>
-            </div>
-            <div class="zoom" style="border-radius: 28px; position: relative">
-              <img
-                draggable="false"
-                src="assets/img/familia.jpg"
-                alt="Gustavo, seus pais e sua irmã sorrindo num campo de girassóis"
-                style="
-                  width: 100%;
-                  aspect-ratio: 16 / 9;
-                  object-fit: cover;
-                  display: block;
-                "
-              />
-            </div>
-          </article>
-
-          <article
-            data-reveal
-            style="
-              display: grid;
-              grid-template-columns: repeat(
-                auto-fit,
-                minmax(min(100%, 420px), 1fr)
-              );
-              gap: 56px;
-              align-items: center;
-            "
-          >
-            <div
-              class="zoom"
-              style="border-radius: 28px; max-width: 520px; rotate: -2deg"
-            >
-              <img
-                draggable="false"
-                src="assets/img/medicina.jpg"
-                alt="Gustavo de jaleco branco do curso de Medicina"
-                style="
-                  width: 100%;
-                  aspect-ratio: 1 / 1;
-                  object-fit: cover;
-                  display: block;
-                "
-              />
-            </div>
-            <div style="display: flex; flex-direction: column; gap: 20px">
-              <span
-                class="big-num"
-                aria-hidden="true"
-                style="
-                  font-family: &quot;Space Grotesk&quot;, sans-serif;
-                  font-weight: 700;
-                  font-size: clamp(88px, 11vw, 168px);
-                  line-height: 0.85;
-                  color: transparent;
-                  -webkit-text-stroke: 2px #f5b700;
-                "
-                >2020</span
-              >
-              <h3
-                style="
-                  margin: 0;
-                  font-family: &quot;Space Grotesk&quot;, sans-serif;
-                  font-size: 36px;
-                  letter-spacing: -0.02em;
-                "
-              >
-                Foz do Iguaçu e a Medicina
-              </h3>
-              <p
-                style="
-                  margin: 0;
-                  max-width: 460px;
-                  font-size: 19px;
-                  line-height: 1.6;
-                  color: #cfcbc2;
-                "
-              >
-                Em 2020 me mudei para Foz do Iguaçu e estudei Medicina por quase
-                um ano e meio.
-              </p>
-              <div style="display: flex; gap: 12px; flex-wrap: wrap">
-                <span
-                  style="
-                    padding: 10px 16px;
-                    border-radius: 999px;
-                    background: #1a1c20;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 14px;
-                  "
-                  >~1,5 ano de jaleco</span
-                >
-                <span
-                  style="
-                    padding: 10px 16px;
-                    border-radius: 999px;
-                    background: #1a1c20;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 14px;
-                  "
-                  >MG → PR</span
-                >
-              </div>
-            </div>
-          </article>
-
-          <article
-            data-reveal
-            style="display: flex; flex-direction: column; gap: 40px"
-          >
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(
-                  auto-fit,
-                  minmax(min(100%, 420px), 1fr)
-                );
-                gap: 56px;
-                align-items: end;
-              "
-            >
-              <div style="display: flex; flex-direction: column; gap: 20px">
-                <span
-                  class="big-num"
-                  aria-hidden="true"
-                  style="
-                    font-family: &quot;Space Grotesk&quot;, sans-serif;
-                    font-weight: 700;
-                    font-size: clamp(88px, 11vw, 168px);
-                    line-height: 0.85;
-                    color: transparent;
-                    -webkit-text-stroke: 2px #f5b700;
-                  "
-                  >2023</span
-                >
-                <h3
-                  style="
-                    margin: 0;
-                    font-family: &quot;Space Grotesk&quot;, sans-serif;
-                    font-size: 36px;
-                    letter-spacing: -0.02em;
-                  "
-                >
-                  A virada: Ciência da Computação
-                </h3>
-              </div>
-              <p
-                style="
-                  margin: 0;
-                  font-size: 19px;
-                  line-height: 1.6;
-                  color: #cfcbc2;
-                "
-              >
-                Troquei de curso e fui para Ciência da Computação na Unioeste,
-                campus Foz do Iguaçu. O diploma é da Unioeste, mas o dia a dia
-                de estudo foi dentro do PTI, o Parque Tecnológico Itaipu.
-              </p>
-            </div>
-            <div
-              style="
-                display: grid;
-                grid-template-columns: repeat(
-                  auto-fit,
-                  minmax(min(100%, 340px), 1fr)
-                );
-                gap: 20px;
-              "
-            >
-              <figure
-                class="zoom"
-                style="margin: 0; border-radius: 24px; position: relative"
-              >
-                <img
-                  draggable="false"
-                  src="assets/img/unioeste.jpg"
-                  alt="Portão de entrada da Unioeste, campus Foz do Iguaçu"
-                  style="
-                    width: 100%;
-                    aspect-ratio: 4 / 3;
-                    object-fit: cover;
-                    display: block;
-                  "
-                />
-                <figcaption
-                  style="
-                    position: absolute;
-                    left: 16px;
-                    bottom: 16px;
-                    padding: 8px 14px;
-                    border-radius: 999px;
-                    background: #0d0e10;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 13px;
-                  "
-                >
-                  Unioeste · Foz do Iguaçu
-                </figcaption>
-              </figure>
-              <figure
-                class="zoom"
-                style="margin: 0; border-radius: 24px; position: relative"
-              >
-                <img
-                  draggable="false"
-                  src="assets/img/pti.png"
-                  alt="Vista aérea do Parque Tecnológico Itaipu com a usina ao fundo"
-                  style="
-                    width: 100%;
-                    aspect-ratio: 4 / 3;
-                    object-fit: cover;
-                    display: block;
-                  "
-                />
-                <figcaption
-                  style="
-                    position: absolute;
-                    left: 16px;
-                    bottom: 16px;
-                    padding: 8px 14px;
-                    border-radius: 999px;
-                    background: #0d0e10;
-                    font-family: &quot;JetBrains Mono&quot;, monospace;
-                    font-size: 13px;
-                  "
-                >
-                  PTI · Parque Tecnológico Itaipu
-                </figcaption>
-              </figure>
-            </div>
-            <div
-              style="
-                display: flex;
-                align-items: center;
-                gap: 16px;
-                flex-wrap: wrap;
-              "
-            >
-              <span
-                style="
-                  padding: 14px 22px;
-                  border-radius: 999px;
-                  background: #f5b700;
-                  color: #0d0e10;
-                  font-weight: 600;
-                  font-size: 16px;
-                "
-                >Formado em 2026 ✦ Bacharel em Ciência da Computação</span
-              >
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section
-        id="experiencias"
-        style="max-width: 1280px; margin: 0 auto; padding: 140px 40px 0"
-      >
-        <p
-          style="
-            margin: 0 0 16px;
-            font-family: &quot;JetBrains Mono&quot;, monospace;
-            font-size: 15px;
-            color: #f5b700;
-          "
-        >
-          02 — Experiências
+          01 — Projetos
         </p>
         <h2
           class="split"
@@ -1027,410 +318,8 @@
             letter-spacing: -0.03em;
           "
         >
-          Ensinar também foi parte da jornada.
+          O que eu já construí.
         </h2>
-        <article
-          data-reveal
-          style="
-            display: grid;
-            grid-template-columns: repeat(
-              auto-fit,
-              minmax(min(100%, 440px), 1fr)
-            );
-            gap: 56px;
-            align-items: center;
-            padding: clamp(32px, 4vw, 56px);
-            border-radius: 32px;
-            background: #16181c;
-            border: 1px solid #2a2c31;
-          "
-        >
-          <div style="display: flex; flex-direction: column; gap: 22px">
-            <span
-              class="big-num"
-              aria-hidden="true"
-              style="
-                font-family: &quot;Space Grotesk&quot;, sans-serif;
-                font-weight: 700;
-                font-size: clamp(80px, 9vw, 136px);
-                line-height: 0.85;
-                color: transparent;
-                -webkit-text-stroke: 2px #f5b700;
-              "
-              >2º ano</span
-            >
-            <span
-              style="
-                font-family: &quot;JetBrains Mono&quot;, monospace;
-                font-size: 14px;
-                color: #a7a39a;
-              "
-              >Instrutor · Extensão</span
-            >
-            <h3
-              style="
-                margin: 0;
-                font-family: &quot;Space Grotesk&quot;, sans-serif;
-                font-size: clamp(32px, 3.4vw, 44px);
-                line-height: 1.05;
-                letter-spacing: -0.02em;
-              "
-            >
-              Universidade da Terceira Idade
-              <span style="color: #f5b700">(UNATI)</span>
-            </h3>
-            <p
-              style="
-                margin: 0;
-                font-size: 19px;
-                line-height: 1.6;
-                color: #cfcbc2;
-              "
-            >
-              No segundo ano da graduação fui instrutor na UNATI, onde
-              ministrei, junto com outros amigos, aulas de informática para
-              idosos com mais de 60 anos.
-            </p>
-            <ul
-              style="
-                margin: 0;
-                padding: 0;
-                list-style: none;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-              "
-            >
-              <li
-                style="
-                  padding: 8px 14px;
-                  border-radius: 999px;
-                  background: #22252a;
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
-                  font-size: 13px;
-                "
-              >
-                Aulas de informática
-              </li>
-              <li
-                style="
-                  padding: 8px 14px;
-                  border-radius: 999px;
-                  background: #22252a;
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
-                  font-size: 13px;
-                "
-              >
-                Alunos 60+
-              </li>
-              <li
-                style="
-                  padding: 8px 14px;
-                  border-radius: 999px;
-                  background: #22252a;
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
-                  font-size: 13px;
-                "
-              >
-                Em equipe
-              </li>
-            </ul>
-            <a
-              href="https://www.instagram.com/unatifoz/"
-              target="_blank"
-              rel="noopener"
-              style="
-                align-self: flex-start;
-                display: inline-flex;
-                align-items: center;
-                gap: 10px;
-                min-height: 48px;
-                padding: 0 22px;
-                border-radius: 999px;
-                border: 1px solid #3a3d43;
-                font-weight: 500;
-                text-decoration: none;
-              "
-            >
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                aria-hidden="true"
-              >
-                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                <circle cx="12" cy="12" r="4"></circle>
-                <circle
-                  cx="17.5"
-                  cy="6.5"
-                  r=".6"
-                  fill="currentColor"
-                ></circle></svg
-              >@unatifoz no Instagram</a
-            >
-          </div>
-          <div style="position: relative">
-            <div
-              style="
-                width: 100%;
-                aspect-ratio: 4 / 3;
-                border-radius: 24px;
-                background: #ffffff;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                rotate: 2deg;
-                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-                animation: float 7s ease-in-out infinite;
-              "
-            >
-              <img
-                draggable="false"
-                src="assets/img/unati.jpg"
-                alt="Logo da UNATI, Universidade da Terceira Idade"
-                style="
-                  width: 62%;
-                  height: 86%;
-                  object-fit: contain;
-                  display: block;
-                "
-              />
-            </div>
-            <div
-              style="
-                position: absolute;
-                left: -18px;
-                bottom: -22px;
-                display: flex;
-                align-items: baseline;
-                gap: 6px;
-                padding: 18px 24px;
-                border-radius: 20px;
-                background: #f5b700;
-                color: #0d0e10;
-                rotate: -4deg;
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-                animation: float 5s 1s ease-in-out infinite;
-              "
-            >
-              <span
-                style="
-                  font-family: &quot;Space Grotesk&quot;, sans-serif;
-                  font-weight: 700;
-                  font-size: 44px;
-                  line-height: 1;
-                "
-                data-count="60"
-                data-suffix="+"
-                >60+</span
-              >
-              <span style="font-size: 15px; font-weight: 600"
-                >anos de idade</span
-              >
-            </div>
-          </div>
-        </article>
-        <article
-          data-reveal
-          style="
-            margin-top: 24px;
-            display: grid;
-            grid-template-columns: repeat(
-              auto-fit,
-              minmax(min(100%, 440px), 1fr)
-            );
-            gap: 56px;
-            align-items: center;
-            padding: clamp(32px, 4vw, 56px);
-            border-radius: 32px;
-            background: #16181c;
-            border: 1px solid #2a2c31;
-          "
-        >
-          <div
-            style="
-              position: relative;
-              border-radius: 20px;
-              background: #0d0e10;
-              border: 1px solid #2a2c31;
-              box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
-              overflow: hidden;
-              rotate: -1.5deg;
-              animation: float 7s ease-in-out infinite;
-            "
-          >
-            <div
-              style="
-                display: flex;
-                align-items: center;
-                gap: 8px;
-                padding: 14px 18px;
-                border-bottom: 1px solid #2a2c31;
-              "
-            >
-              <span
-                style="
-                  width: 11px;
-                  height: 11px;
-                  border-radius: 50%;
-                  background: #ff5f57;
-                "
-              ></span
-              ><span
-                style="
-                  width: 11px;
-                  height: 11px;
-                  border-radius: 50%;
-                  background: #febc2e;
-                "
-              ></span
-              ><span
-                style="
-                  width: 11px;
-                  height: 11px;
-                  border-radius: 50%;
-                  background: #28c840;
-                "
-              ></span>
-              <span
-                style="
-                  margin-left: 12px;
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
-                  font-size: 13px;
-                  color: #a7a39a;
-                "
-                >computacao1 — aula</span
-              >
-            </div>
-            <pre
-              style="
-                margin: 0;
-                padding: 24px 26px 8px;
-                font-family: &quot;JetBrains Mono&quot;, monospace;
-                font-size: 15px;
-                line-height: 1.7;
-                color: #f4f1ea;
-                white-space: pre-wrap;
-              "
-            ><span style="color: #A7A39A">// aula.c</span>
-<span style="color: #FF8A65">#include</span> <span style="color: #9CCC65">&lt;stdio.h&gt;</span>
-<span style="color: #64B5F6">int</span> main() {
-    printf(<span style="color: #9CCC65">"Olá, Mecânica!\n"</span>);
-    <span style="color: #FF8A65">return</span> 0;
-}</pre>
-            <pre
-              style="
-                margin: 0;
-                padding: 8px 26px 26px;
-                font-family: &quot;JetBrains Mono&quot;, monospace;
-                font-size: 15px;
-                line-height: 1.7;
-                color: #f4f1ea;
-                white-space: pre-wrap;
-                border-top: 1px dashed #2a2c31;
-              "
-            ><span style="color: #A7A39A"># aula.py</span>
-print(<span style="color: #9CCC65">"Olá, Mecânica!"</span>)<span aria-hidden="true" style="display: inline-block; width: 9px; height: 18px; margin-left: 4px; vertical-align: -3px; background: #F5B700; animation: blink 1s steps(1) infinite"></span></pre>
-          </div>
-          <div style="display: flex; flex-direction: column; gap: 22px">
-            <span
-              class="big-num"
-              aria-hidden="true"
-              style="
-                font-family: &quot;Space Grotesk&quot;, sans-serif;
-                font-weight: 700;
-                font-size: clamp(80px, 9vw, 136px);
-                line-height: 0.85;
-                color: transparent;
-                -webkit-text-stroke: 2px #f5b700;
-              "
-              >3º ano</span
-            >
-            <span
-              style="
-                font-family: &quot;JetBrains Mono&quot;, monospace;
-                font-size: 14px;
-                color: #a7a39a;
-              "
-              >Monitor · Ensino</span
-            >
-            <h3
-              style="
-                margin: 0;
-                font-family: &quot;Space Grotesk&quot;, sans-serif;
-                font-size: clamp(32px, 3.4vw, 44px);
-                line-height: 1.05;
-                letter-spacing: -0.02em;
-              "
-            >
-              Monitor de <span style="color: #f5b700">Computação 1</span>
-            </h3>
-            <p
-              style="
-                margin: 0;
-                font-size: 19px;
-                line-height: 1.6;
-                color: #cfcbc2;
-              "
-            >
-              No terceiro ano fui monitor de Computação 1 para os alunos de
-              Engenharia Mecânica, ministrando C e Python.
-            </p>
-            <ul
-              style="
-                margin: 0;
-                padding: 0;
-                list-style: none;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 10px;
-              "
-            >
-              <li
-                style="
-                  padding: 8px 14px;
-                  border-radius: 999px;
-                  background: #22252a;
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
-                  font-size: 13px;
-                "
-              >
-                C
-              </li>
-              <li
-                style="
-                  padding: 8px 14px;
-                  border-radius: 999px;
-                  background: #22252a;
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
-                  font-size: 13px;
-                "
-              >
-                Python
-              </li>
-              <li
-                style="
-                  padding: 8px 14px;
-                  border-radius: 999px;
-                  background: #22252a;
-                  font-family: &quot;JetBrains Mono&quot;, monospace;
-                  font-size: 13px;
-                "
-              >
-                Engenharia Mecânica
-              </li>
-            </ul>
-          </div>
-        </article>
-      </section>
-
-      <section
-        id="projetos"
-        style="max-width: 1280px; margin: 0 auto; padding: 140px 40px 100px"
-      >
         <article
           data-reveal
           style="
@@ -2296,6 +1185,1061 @@ print(<span style="color: #9CCC65">"Olá, Mecânica!"</span>)<span aria-hidden="
         </article>
       </section>
 
+      <div
+        class="marquee-band"
+        style="
+          background: #f5b700;
+          color: #0d0e10;
+          padding: 22px 0;
+          rotate: -1.5deg;
+          margin: 0 -40px;
+        "
+      >
+        <div
+          style="
+            display: flex;
+            width: max-content;
+            gap: 40px;
+            font-family: &quot;Space Grotesk&quot;, sans-serif;
+            font-weight: 700;
+            font-size: 34px;
+            white-space: nowrap;
+          "
+          id="marquee"
+        >
+          <span
+            >Diamantina ✦ Foz do Iguaçu ✦ Medicina ✦ Ciência da Computação ✦
+            Unioeste ✦ PTI ✦</span
+          >
+          <span aria-hidden="true"
+            >Diamantina ✦ Foz do Iguaçu ✦ Medicina ✦ Ciência da Computação ✦
+            Unioeste ✦ PTI ✦</span
+          >
+        </div>
+      </div>
+
+      <section
+        id="historia"
+        style="
+          max-width: 1280px;
+          margin: 0 auto;
+          padding: 140px 40px 40px;
+          position: relative;
+        "
+      >
+        <p
+          style="
+            margin: 0 0 16px;
+            font-family: &quot;JetBrains Mono&quot;, monospace;
+            font-size: 15px;
+            color: #f5b700;
+          "
+        >
+          02 — Minha história
+        </p>
+        <h2
+          class="split"
+          style="
+            margin: 0 0 100px;
+            max-width: 900px;
+            font-family: &quot;Space Grotesk&quot;, sans-serif;
+            font-size: clamp(40px, 5vw, 72px);
+            line-height: 1;
+            letter-spacing: -0.03em;
+          "
+        >
+          De uma cidade pequena em Minas até a computação na fronteira.
+        </h2>
+
+        <div
+          style="
+            display: flex;
+            flex-direction: column;
+            gap: 140px;
+            border-left: 2px solid #2a2c31;
+            padding-left: clamp(20px, 4vw, 56px);
+            position: relative;
+          "
+        >
+          <div
+            aria-hidden="true"
+            style="
+              position: absolute;
+              left: -2px;
+              top: 0;
+              width: 2px;
+              height: 100%;
+              background: #f5b700;
+              transform-origin: top;
+            "
+            id="timeline-line"
+          ></div>
+
+          <article
+            data-reveal
+            style="
+              display: grid;
+              grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 420px), 1fr)
+              );
+              gap: 56px;
+              align-items: center;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <span
+                class="big-num"
+                aria-hidden="true"
+                style="
+                  font-family: &quot;Space Grotesk&quot;, sans-serif;
+                  font-weight: 700;
+                  font-size: clamp(88px, 11vw, 168px);
+                  line-height: 0.85;
+                  color: transparent;
+                  -webkit-text-stroke: 2px #f5b700;
+                "
+                >2001</span
+              >
+              <h3
+                style="
+                  margin: 0;
+                  font-family: &quot;Space Grotesk&quot;, sans-serif;
+                  font-size: 36px;
+                  letter-spacing: -0.02em;
+                "
+              >
+                Diamantina, Minas Gerais
+              </h3>
+              <p
+                style="
+                  margin: 0;
+                  max-width: 460px;
+                  font-size: 19px;
+                  line-height: 1.6;
+                  color: #cfcbc2;
+                "
+              >
+                Nasci em 2001 em Diamantina, uma cidade pequena no interior de
+                Minas Gerais. Foi lá que tudo começou.
+              </p>
+            </div>
+            <div style="position: relative; height: 520px">
+              <div
+                class="zoom"
+                style="
+                  position: absolute;
+                  inset: 0 0 80px 18%;
+                  border-radius: 24px;
+                "
+              >
+                <img
+                  draggable="false"
+                  src="assets/img/diamantina.jpg"
+                  alt="Ladeira de pedra e igrejas de Diamantina ao entardecer"
+                  style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                  "
+                />
+              </div>
+              <div
+                class="zoom"
+                style="
+                  position: absolute;
+                  left: 0;
+                  bottom: 0;
+                  width: 38%;
+                  aspect-ratio: 3 / 4;
+                  border-radius: 20px;
+                  border: 6px solid #0d0e10;
+                  animation: float 7s ease-in-out infinite;
+                "
+              >
+                <img
+                  draggable="false"
+                  src="assets/img/bebe-2001.jpg"
+                  alt="Gustavo ainda bebê sentado numa cadeirinha"
+                  style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    display: block;
+                  "
+                />
+              </div>
+            </div>
+          </article>
+
+          <article
+            data-reveal
+            style="
+              display: grid;
+              grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 420px), 1fr)
+              );
+              gap: 56px;
+              align-items: center;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <span
+                style="
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 14px;
+                  color: #a7a39a;
+                "
+                >Escola · Minas Gerais</span
+              >
+              <h3
+                style="
+                  margin: 0;
+                  font-family: &quot;Space Grotesk&quot;, sans-serif;
+                  font-size: 36px;
+                  letter-spacing: -0.02em;
+                "
+              >
+                Ensino médio e o primeiro contato com a
+                <span style="color: #f5b700">informática</span>
+              </h3>
+              <p
+                style="
+                  margin: 0;
+                  max-width: 460px;
+                  font-size: 19px;
+                  line-height: 1.6;
+                  color: #cfcbc2;
+                "
+              >
+                Concluí o ensino médio no Colégio Tiradentes da Polícia Militar
+                de Minas Gerais em 2018.
+              </p>
+              <p
+                style="
+                  margin: 0;
+                  max-width: 460px;
+                  font-size: 19px;
+                  line-height: 1.6;
+                  color: #cfcbc2;
+                "
+              >
+                Também cursei dois semestres do Técnico em Informática no IFNMG,
+                mas não cheguei a terminar: na época, eu acreditava que queria
+                estudar Medicina. E foi então que eu e minha família nos mudamos
+                para Foz do Iguaçu, em 2020.
+              </p>
+            </div>
+            <div style="position: relative; padding-bottom: 130px">
+              <figure
+                class="zoom"
+                style="margin: 0; border-radius: 24px; position: relative"
+              >
+                <img
+                  draggable="false"
+                  src="assets/img/colegio-tiradentes.jpg"
+                  alt="Gustavo, ao centro, de farda com dois colegas de uniforme de gala no Colégio Tiradentes"
+                  style="
+                    width: 100%;
+                    aspect-ratio: 4 / 3;
+                    object-fit: cover;
+                    display: block;
+                  "
+                />
+                <figcaption
+                  style="
+                    position: absolute;
+                    left: 16px;
+                    top: 16px;
+                    padding: 8px 14px;
+                    border-radius: 999px;
+                    background: #0d0e10;
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 13px;
+                  "
+                >
+                  Colégio Tiradentes · PMMG
+                </figcaption>
+              </figure>
+              <div
+                style="
+                  position: absolute;
+                  right: -12px;
+                  bottom: 0;
+                  width: min(78%, 340px);
+                  padding: 22px 24px;
+                  border-radius: 20px;
+                  background: #16181c;
+                  border: 6px solid #0d0e10;
+                  rotate: 2deg;
+                  display: flex;
+                  flex-direction: column;
+                  gap: 10px;
+                  animation: float 7s ease-in-out infinite;
+                "
+              >
+                <img
+                  draggable="false"
+                  src="assets/img/ifnmg.jpg"
+                  alt="Logo do Instituto Federal do Norte de Minas Gerais, Campus Diamantina"
+                  style="
+                    width: 100%;
+                    display: block;
+                    border-radius: 12px;
+                    background: #fff;
+                    padding: 6px 10px;
+                    box-sizing: border-box;
+                  "
+                />
+                <div
+                  style="
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 12px;
+                    margin-top: 4px;
+                  "
+                >
+                  <strong
+                    style="
+                      font-family: &quot;Space Grotesk&quot;, sans-serif;
+                      font-size: 19px;
+                      line-height: 1.15;
+                    "
+                    >Técnico em Informática</strong
+                  >
+                  <span
+                    style="
+                      flex-shrink: 0;
+                      padding: 6px 12px;
+                      border-radius: 999px;
+                      background: #0d0e10;
+                      font-family: &quot;JetBrains Mono&quot;, monospace;
+                      font-size: 12px;
+                      color: #f5b700;
+                    "
+                    >2 semestres</span
+                  >
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article
+            data-reveal
+            style="display: flex; flex-direction: column; gap: 32px"
+          >
+            <div
+              style="
+                display: flex;
+                flex-wrap: wrap;
+                gap: 24px;
+                align-items: end;
+                justify-content: space-between;
+              "
+            >
+              <h3
+                style="
+                  margin: 0;
+                  font-family: &quot;Space Grotesk&quot;, sans-serif;
+                  font-size: clamp(40px, 5vw, 64px);
+                  line-height: 1;
+                  letter-spacing: -0.03em;
+                "
+              >
+                Essa é a minha <span style="color: #f5b700">família.</span>
+              </h3>
+              <p
+                style="
+                  margin: 0;
+                  max-width: 380px;
+                  font-size: 19px;
+                  line-height: 1.6;
+                  color: #cfcbc2;
+                "
+              >
+                Meus pais, minha irmã e eu, a caminho de Foz do Iguaçu.
+              </p>
+            </div>
+            <div class="zoom" style="border-radius: 28px; position: relative">
+              <img
+                draggable="false"
+                src="assets/img/familia.jpg"
+                alt="Gustavo, seus pais e sua irmã sorrindo num campo de girassóis"
+                style="
+                  width: 100%;
+                  aspect-ratio: 16 / 9;
+                  object-fit: cover;
+                  display: block;
+                "
+              />
+            </div>
+          </article>
+
+          <article
+            data-reveal
+            style="
+              display: grid;
+              grid-template-columns: repeat(
+                auto-fit,
+                minmax(min(100%, 420px), 1fr)
+              );
+              gap: 56px;
+              align-items: center;
+            "
+          >
+            <div
+              class="zoom"
+              style="border-radius: 28px; max-width: 520px; rotate: -2deg"
+            >
+              <img
+                draggable="false"
+                src="assets/img/medicina.jpg"
+                alt="Gustavo de jaleco branco do curso de Medicina"
+                style="
+                  width: 100%;
+                  aspect-ratio: 1 / 1;
+                  object-fit: cover;
+                  display: block;
+                "
+              />
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 20px">
+              <span
+                class="big-num"
+                aria-hidden="true"
+                style="
+                  font-family: &quot;Space Grotesk&quot;, sans-serif;
+                  font-weight: 700;
+                  font-size: clamp(88px, 11vw, 168px);
+                  line-height: 0.85;
+                  color: transparent;
+                  -webkit-text-stroke: 2px #f5b700;
+                "
+                >2020</span
+              >
+              <h3
+                style="
+                  margin: 0;
+                  font-family: &quot;Space Grotesk&quot;, sans-serif;
+                  font-size: 36px;
+                  letter-spacing: -0.02em;
+                "
+              >
+                Foz do Iguaçu e a Medicina
+              </h3>
+              <p
+                style="
+                  margin: 0;
+                  max-width: 460px;
+                  font-size: 19px;
+                  line-height: 1.6;
+                  color: #cfcbc2;
+                "
+              >
+                Em 2020 me mudei para Foz do Iguaçu e estudei Medicina por quase
+                um ano e meio.
+              </p>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap">
+                <span
+                  style="
+                    padding: 10px 16px;
+                    border-radius: 999px;
+                    background: #1a1c20;
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 14px;
+                  "
+                  >~1,5 ano de jaleco</span
+                >
+                <span
+                  style="
+                    padding: 10px 16px;
+                    border-radius: 999px;
+                    background: #1a1c20;
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 14px;
+                  "
+                  >MG → PR</span
+                >
+              </div>
+            </div>
+          </article>
+
+          <article
+            data-reveal
+            style="display: flex; flex-direction: column; gap: 40px"
+          >
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(100%, 420px), 1fr)
+                );
+                gap: 56px;
+                align-items: end;
+              "
+            >
+              <div style="display: flex; flex-direction: column; gap: 20px">
+                <span
+                  class="big-num"
+                  aria-hidden="true"
+                  style="
+                    font-family: &quot;Space Grotesk&quot;, sans-serif;
+                    font-weight: 700;
+                    font-size: clamp(88px, 11vw, 168px);
+                    line-height: 0.85;
+                    color: transparent;
+                    -webkit-text-stroke: 2px #f5b700;
+                  "
+                  >2023</span
+                >
+                <h3
+                  style="
+                    margin: 0;
+                    font-family: &quot;Space Grotesk&quot;, sans-serif;
+                    font-size: 36px;
+                    letter-spacing: -0.02em;
+                  "
+                >
+                  A virada: Ciência da Computação
+                </h3>
+              </div>
+              <p
+                style="
+                  margin: 0;
+                  font-size: 19px;
+                  line-height: 1.6;
+                  color: #cfcbc2;
+                "
+              >
+                Troquei de curso e fui para Ciência da Computação na Unioeste,
+                campus Foz do Iguaçu. O diploma é da Unioeste, mas o dia a dia
+                de estudo foi dentro do PTI, o Parque Tecnológico Itaipu.
+              </p>
+            </div>
+            <div
+              style="
+                display: grid;
+                grid-template-columns: repeat(
+                  auto-fit,
+                  minmax(min(100%, 340px), 1fr)
+                );
+                gap: 20px;
+              "
+            >
+              <figure
+                class="zoom"
+                style="margin: 0; border-radius: 24px; position: relative"
+              >
+                <img
+                  draggable="false"
+                  src="assets/img/unioeste.jpg"
+                  alt="Portão de entrada da Unioeste, campus Foz do Iguaçu"
+                  style="
+                    width: 100%;
+                    aspect-ratio: 4 / 3;
+                    object-fit: cover;
+                    display: block;
+                  "
+                />
+                <figcaption
+                  style="
+                    position: absolute;
+                    left: 16px;
+                    bottom: 16px;
+                    padding: 8px 14px;
+                    border-radius: 999px;
+                    background: #0d0e10;
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 13px;
+                  "
+                >
+                  Unioeste · Foz do Iguaçu
+                </figcaption>
+              </figure>
+              <figure
+                class="zoom"
+                style="margin: 0; border-radius: 24px; position: relative"
+              >
+                <img
+                  draggable="false"
+                  src="assets/img/pti.png"
+                  alt="Vista aérea do Parque Tecnológico Itaipu com a usina ao fundo"
+                  style="
+                    width: 100%;
+                    aspect-ratio: 4 / 3;
+                    object-fit: cover;
+                    display: block;
+                  "
+                />
+                <figcaption
+                  style="
+                    position: absolute;
+                    left: 16px;
+                    bottom: 16px;
+                    padding: 8px 14px;
+                    border-radius: 999px;
+                    background: #0d0e10;
+                    font-family: &quot;JetBrains Mono&quot;, monospace;
+                    font-size: 13px;
+                  "
+                >
+                  PTI · Parque Tecnológico Itaipu
+                </figcaption>
+              </figure>
+            </div>
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                flex-wrap: wrap;
+              "
+            >
+              <span
+                style="
+                  padding: 14px 22px;
+                  border-radius: 999px;
+                  background: #f5b700;
+                  color: #0d0e10;
+                  font-weight: 600;
+                  font-size: 16px;
+                "
+                >Formado em 2026 ✦ Bacharel em Ciência da Computação</span
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        id="experiencias"
+        style="max-width: 1280px; margin: 0 auto; padding: 140px 40px 0"
+      >
+        <p
+          style="
+            margin: 0 0 16px;
+            font-family: &quot;JetBrains Mono&quot;, monospace;
+            font-size: 15px;
+            color: #f5b700;
+          "
+        >
+          03 — Experiências
+        </p>
+        <h2
+          class="split"
+          style="
+            margin: 0 0 56px;
+            max-width: 860px;
+            font-family: &quot;Space Grotesk&quot;, sans-serif;
+            font-size: clamp(40px, 5vw, 72px);
+            line-height: 1;
+            letter-spacing: -0.03em;
+          "
+        >
+          Ensinar também foi parte da jornada.
+        </h2>
+        <article
+          data-reveal
+          style="
+            display: grid;
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 440px), 1fr)
+            );
+            gap: 56px;
+            align-items: center;
+            padding: clamp(32px, 4vw, 56px);
+            border-radius: 32px;
+            background: #16181c;
+            border: 1px solid #2a2c31;
+          "
+        >
+          <div style="display: flex; flex-direction: column; gap: 22px">
+            <span
+              class="big-num"
+              aria-hidden="true"
+              style="
+                font-family: &quot;Space Grotesk&quot;, sans-serif;
+                font-weight: 700;
+                font-size: clamp(80px, 9vw, 136px);
+                line-height: 0.85;
+                color: transparent;
+                -webkit-text-stroke: 2px #f5b700;
+              "
+              >2º ano</span
+            >
+            <span
+              style="
+                font-family: &quot;JetBrains Mono&quot;, monospace;
+                font-size: 14px;
+                color: #a7a39a;
+              "
+              >Instrutor · Extensão</span
+            >
+            <h3
+              style="
+                margin: 0;
+                font-family: &quot;Space Grotesk&quot;, sans-serif;
+                font-size: clamp(32px, 3.4vw, 44px);
+                line-height: 1.05;
+                letter-spacing: -0.02em;
+              "
+            >
+              Universidade da Terceira Idade
+              <span style="color: #f5b700">(UNATI)</span>
+            </h3>
+            <p
+              style="
+                margin: 0;
+                font-size: 19px;
+                line-height: 1.6;
+                color: #cfcbc2;
+              "
+            >
+              No segundo ano da graduação fui instrutor na UNATI, onde
+              ministrei, junto com outros amigos, aulas de informática para
+              idosos com mais de 60 anos.
+            </p>
+            <ul
+              style="
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+              "
+            >
+              <li
+                style="
+                  padding: 8px 14px;
+                  border-radius: 999px;
+                  background: #22252a;
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 13px;
+                "
+              >
+                Aulas de informática
+              </li>
+              <li
+                style="
+                  padding: 8px 14px;
+                  border-radius: 999px;
+                  background: #22252a;
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 13px;
+                "
+              >
+                Alunos 60+
+              </li>
+              <li
+                style="
+                  padding: 8px 14px;
+                  border-radius: 999px;
+                  background: #22252a;
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 13px;
+                "
+              >
+                Em equipe
+              </li>
+            </ul>
+            <a
+              href="https://www.instagram.com/unatifoz/"
+              target="_blank"
+              rel="noopener"
+              style="
+                align-self: flex-start;
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                min-height: 48px;
+                padding: 0 22px;
+                border-radius: 999px;
+                border: 1px solid #3a3d43;
+                font-weight: 500;
+                text-decoration: none;
+              "
+            >
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                <circle cx="12" cy="12" r="4"></circle>
+                <circle
+                  cx="17.5"
+                  cy="6.5"
+                  r=".6"
+                  fill="currentColor"
+                ></circle></svg
+              >@unatifoz no Instagram</a
+            >
+          </div>
+          <div style="position: relative">
+            <div
+              style="
+                width: 100%;
+                aspect-ratio: 4 / 3;
+                border-radius: 24px;
+                background: #ffffff;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                rotate: 2deg;
+                box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+                animation: float 7s ease-in-out infinite;
+              "
+            >
+              <img
+                draggable="false"
+                src="assets/img/unati.jpg"
+                alt="Logo da UNATI, Universidade da Terceira Idade"
+                style="
+                  width: 62%;
+                  height: 86%;
+                  object-fit: contain;
+                  display: block;
+                "
+              />
+            </div>
+            <div
+              style="
+                position: absolute;
+                left: -18px;
+                bottom: -22px;
+                display: flex;
+                align-items: baseline;
+                gap: 6px;
+                padding: 18px 24px;
+                border-radius: 20px;
+                background: #f5b700;
+                color: #0d0e10;
+                rotate: -4deg;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+                animation: float 5s 1s ease-in-out infinite;
+              "
+            >
+              <span
+                style="
+                  font-family: &quot;Space Grotesk&quot;, sans-serif;
+                  font-weight: 700;
+                  font-size: 44px;
+                  line-height: 1;
+                "
+                data-count="60"
+                data-suffix="+"
+                >60+</span
+              >
+              <span style="font-size: 15px; font-weight: 600"
+                >anos de idade</span
+              >
+            </div>
+          </div>
+        </article>
+        <article
+          data-reveal
+          style="
+            margin-top: 24px;
+            display: grid;
+            grid-template-columns: repeat(
+              auto-fit,
+              minmax(min(100%, 440px), 1fr)
+            );
+            gap: 56px;
+            align-items: center;
+            padding: clamp(32px, 4vw, 56px);
+            border-radius: 32px;
+            background: #16181c;
+            border: 1px solid #2a2c31;
+          "
+        >
+          <div
+            style="
+              position: relative;
+              border-radius: 20px;
+              background: #0d0e10;
+              border: 1px solid #2a2c31;
+              box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+              overflow: hidden;
+              rotate: -1.5deg;
+              animation: float 7s ease-in-out infinite;
+            "
+          >
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 14px 18px;
+                border-bottom: 1px solid #2a2c31;
+              "
+            >
+              <span
+                style="
+                  width: 11px;
+                  height: 11px;
+                  border-radius: 50%;
+                  background: #ff5f57;
+                "
+              ></span
+              ><span
+                style="
+                  width: 11px;
+                  height: 11px;
+                  border-radius: 50%;
+                  background: #febc2e;
+                "
+              ></span
+              ><span
+                style="
+                  width: 11px;
+                  height: 11px;
+                  border-radius: 50%;
+                  background: #28c840;
+                "
+              ></span>
+              <span
+                style="
+                  margin-left: 12px;
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 13px;
+                  color: #a7a39a;
+                "
+                >computacao1 — aula</span
+              >
+            </div>
+            <pre
+              style="
+                margin: 0;
+                padding: 24px 26px 8px;
+                font-family: &quot;JetBrains Mono&quot;, monospace;
+                font-size: 15px;
+                line-height: 1.7;
+                color: #f4f1ea;
+                white-space: pre-wrap;
+              "
+            ><span style="color: #A7A39A">// aula.c</span>
+<span style="color: #FF8A65">#include</span> <span style="color: #9CCC65">&lt;stdio.h&gt;</span>
+<span style="color: #64B5F6">int</span> main() {
+    printf(<span style="color: #9CCC65">"Olá, Mecânica!\n"</span>);
+    <span style="color: #FF8A65">return</span> 0;
+}</pre>
+            <pre
+              style="
+                margin: 0;
+                padding: 8px 26px 26px;
+                font-family: &quot;JetBrains Mono&quot;, monospace;
+                font-size: 15px;
+                line-height: 1.7;
+                color: #f4f1ea;
+                white-space: pre-wrap;
+                border-top: 1px dashed #2a2c31;
+              "
+            ><span style="color: #A7A39A"># aula.py</span>
+print(<span style="color: #9CCC65">"Olá, Mecânica!"</span>)<span aria-hidden="true" style="display: inline-block; width: 9px; height: 18px; margin-left: 4px; vertical-align: -3px; background: #F5B700; animation: blink 1s steps(1) infinite"></span></pre>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 22px">
+            <span
+              class="big-num"
+              aria-hidden="true"
+              style="
+                font-family: &quot;Space Grotesk&quot;, sans-serif;
+                font-weight: 700;
+                font-size: clamp(80px, 9vw, 136px);
+                line-height: 0.85;
+                color: transparent;
+                -webkit-text-stroke: 2px #f5b700;
+              "
+              >3º ano</span
+            >
+            <span
+              style="
+                font-family: &quot;JetBrains Mono&quot;, monospace;
+                font-size: 14px;
+                color: #a7a39a;
+              "
+              >Monitor · Ensino</span
+            >
+            <h3
+              style="
+                margin: 0;
+                font-family: &quot;Space Grotesk&quot;, sans-serif;
+                font-size: clamp(32px, 3.4vw, 44px);
+                line-height: 1.05;
+                letter-spacing: -0.02em;
+              "
+            >
+              Monitor de <span style="color: #f5b700">Computação 1</span>
+            </h3>
+            <p
+              style="
+                margin: 0;
+                font-size: 19px;
+                line-height: 1.6;
+                color: #cfcbc2;
+              "
+            >
+              No terceiro ano fui monitor de Computação 1 para os alunos de
+              Engenharia Mecânica, ministrando C e Python.
+            </p>
+            <ul
+              style="
+                margin: 0;
+                padding: 0;
+                list-style: none;
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+              "
+            >
+              <li
+                style="
+                  padding: 8px 14px;
+                  border-radius: 999px;
+                  background: #22252a;
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 13px;
+                "
+              >
+                C
+              </li>
+              <li
+                style="
+                  padding: 8px 14px;
+                  border-radius: 999px;
+                  background: #22252a;
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 13px;
+                "
+              >
+                Python
+              </li>
+              <li
+                style="
+                  padding: 8px 14px;
+                  border-radius: 999px;
+                  background: #22252a;
+                  font-family: &quot;JetBrains Mono&quot;, monospace;
+                  font-size: 13px;
+                "
+              >
+                Engenharia Mecânica
+              </li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
       <section
         id="contato"
         style="max-width: 1280px; margin: 0 auto; padding: 120px 40px 120px"
@@ -2308,7 +2252,7 @@ print(<span style="color: #9CCC65">"Olá, Mecânica!"</span>)<span aria-hidden="
             color: #f5b700;
           "
         >
-          03 — Contato
+          04 — Contato
         </p>
         <div
           style="
